@@ -58,3 +58,11 @@ export function cdParts(ms) {
   return { secs, h: Math.floor(secs / 3600), m: Math.floor(secs / 60) % 60, s: secs % 60 };
 }
 export const pad2 = (n) => String(n).padStart(2, '0');
+
+// After a deploy the server reports a new build id: reload once so this page runs the new code.
+let firstBuild = null;
+export function reloadOnNewBuild(build) {
+  if (!build) return;
+  if (firstBuild === null) { firstBuild = build; return; }
+  if (build !== firstBuild) { firstBuild = build; setTimeout(() => location.reload(), 300 + Math.random() * 1500); }
+}

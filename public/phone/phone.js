@@ -1,4 +1,4 @@
-import { esc, $, fmtNum, reducedMotion, initTheme, ICON, svg, connBanner, serverClock, cdParts, pad2 } from '/shared/util.js?v=2';
+import { esc, $, fmtNum, reducedMotion, initTheme, ICON, svg, connBanner, serverClock, cdParts, pad2, reloadOnNewBuild } from '/shared/util.js?v=2';
 import { fireworks } from '/shared/fireworks.js?v=2';
 
 const theme = initTheme('eve-theme');
@@ -78,7 +78,7 @@ function start() {
     if (err.message === 'login') { localStorage.removeItem('eve-token'); socket.disconnect(); socket = null; showLogin('email'); return; }
     if (!S) $('#loading').textContent = 'Cannot reach the party server. Check the Wi-Fi; retrying…';
   });
-  socket.on('state', (s) => { const first = !S; S = s; if (first) showApp(); render(); });
+  socket.on('state', (s) => { reloadOnNewBuild(s.build); const first = !S; S = s; if (first) showApp(); render(); });
   socket.on('rx', (r) => { if (!S) return; S.session.total = r.total; $('#room').textContent = fmtNum(r.total); });
   socket.on('burst', (b) => {
     if (!b) return;

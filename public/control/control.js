@@ -1,4 +1,4 @@
-import { esc, $, fmtNum, initTheme, ICON, svg, serverClock, cdParts, pad2 } from '/shared/util.js?v=2';
+import { esc, $, fmtNum, initTheme, ICON, svg, serverClock, cdParts, pad2, reloadOnNewBuild } from '/shared/util.js?v=2';
 
 const theme = initTheme('eve-control-theme');
 let socket = null, S = null, now = () => Date.now();
@@ -26,7 +26,7 @@ function connect(key) {
   });
   socket.on('connect', () => { localStorage.setItem('eve-control-key', key); setConn(true); });
   socket.on('disconnect', () => setConn(false));
-  socket.on('state', (s) => { const first = !S; S = s; if (first) showApp(); render(); });
+  socket.on('state', (s) => { reloadOnNewBuild(s.build); const first = !S; S = s; if (first) showApp(); render(); });
   socket.on('rx', (r) => { if (!S) return; Object.assign(S.session, { counts: r.counts, people: r.people, total: r.total }); renderSessionBits(); renderLiveStatus(); });
   socket.on('wrap', (w) => { if (w) { ui.ended = w; renderEnded(); } });
   socket.on('wish', (w) => { if (S && S.tv.view === 'birthday') toast(`🎂 ${w.name} wished`); });

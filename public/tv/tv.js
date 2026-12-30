@@ -1,4 +1,4 @@
-import { esc, $, fmtNum, reducedMotion, serverClock, cdParts, pad2 } from '/shared/util.js?v=2';
+import { esc, $, fmtNum, reducedMotion, serverClock, cdParts, pad2, reloadOnNewBuild } from '/shared/util.js?v=2';
 import { fireworks } from '/shared/fireworks.js?v=2';
 
 const stage = $('#stage');
@@ -20,7 +20,7 @@ setInterval(clock, 10000); clock();
 
 socket.on('disconnect', () => $('#offline').classList.remove('hidden'));
 socket.on('connect', () => $('#offline').classList.add('hidden'));
-socket.on('state', (s) => { S = s; counts = s.session.counts; render(); });
+socket.on('state', (s) => { reloadOnNewBuild(s.build); S = s; counts = s.session.counts; render(); });
 socket.on('rx', (r) => { counts = r.counts; if (S) { S.session.people = r.people; renderCounts(); } spawn(r.c); });
 socket.on('burst', showBurst);
 socket.on('wrap', showWrap);

@@ -14,6 +14,15 @@ const QR = require('qrcode');
 const { EventStore, PHOTOS } = require('./event');
 
 const store = new EventStore();
+
+// Build id: a hash of the app files. When a deploy changes them, open pages see a new id and reload themselves.
+function buildId() {
+  const h = crypto.createHash('sha1');
+  const walk = (dir) => { for (const f of require('fs').readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) { const p = path.join(dir, f.name); if (f.isDirectory()) walk(p); else h.update(f.name).update(require('fs').readFileSync(p)); } };
+  walk(path.join(cfg.ROOT, 'public'));
+  return h.digest('hex').slice(0, 12);
+}
+const BUILD = buildId();
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: true }, pingInterval: 10000, pingTimeout: 8000, maxHttpBufferSize: 2.5e6 }); // room for one birthday photo
@@ -101,6 +110,7 @@ function online() {
 }
 function viewFor(socket, n) {
   const v = store.view(socket.data.role, socket.data.email, n);
+  v.build = BUILD;
   if (socket.data.role === 'control') {
     v.codes = auth.codesForControl(); v.mailReady = auth.mailReady;
     v.cloud = cfg.CLOUD;
