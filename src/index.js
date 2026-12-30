@@ -11,12 +11,12 @@ const { Server } = require('socket.io');
 const cfg = require('./config');
 const auth = require('./auth');
 const QR = require('qrcode');
-const { EventStore } = require('./event');
+const { EventStore, PHOTOS } = require('./event');
 
 const store = new EventStore();
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server, { cors: { origin: true }, pingInterval: 10000, pingTimeout: 8000 });
+const io = new Server(server, { cors: { origin: true }, pingInterval: 10000, pingTimeout: 8000, maxHttpBufferSize: 2.5e6 }); // room for one birthday photo
 const PUB = path.join(cfg.ROOT, 'public');
 
 app.disable('x-powered-by');
@@ -45,6 +45,12 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial
 });
 app.get('/tv', page('tv/index.html'));
 app.get('/control', page('control/index.html'));
+// Birthday photos uploaded from Control (kept in the data folder, never in git). Names are unique per upload.
+app.get('/photos/:file', (req, res) => {
+  if (!/^bday-\d+\.(jpg|png|webp)$/.test(req.params.file)) return res.status(404).end();
+  res.setHeader('Cache-Control', 'public, max-age=86400, immutable');
+  res.sendFile(path.join(PHOTOS, req.params.file), (err) => { if (err && !res.headersSent) res.status(404).end(); });
+});
 app.get('/favicon.ico', (req, res) => res.status(204).end());
 app.get('/health', (req, res) => res.json({ ok: true }));
 
@@ -113,6 +119,7 @@ function pushAll() {
 store.on('change', pushAll);
 store.on('burst', (b) => io.emit('burst', b));
 store.on('wrap', (w) => io.emit('wrap', w));
+store.on('wish', (w) => io.to('tv').to('control').emit('wish', w));
 setInterval(() => {
   const t = store.takeTick(); if (!t) return;
   const ses = store.s.session;
@@ -143,6 +150,7 @@ io.on('connection', (socket) => {
     socket.on('vote', guard(socket, (b) => store.vote(email, b && b.pollId, b && b.picks)));
     socket.on('upvote', guard(socket, (mid) => store.upvote(email, mid)));
     socket.on('drop', guard(socket, (b) => store.drop(email, name, b || {})));
+    socket.on('birthday:wish', guard(socket, () => store.birthdayWish(email)));
   }
   if (role === 'control') {
     const on = (ev, fn) => socket.on(ev, guard(socket, fn));
@@ -162,6 +170,8 @@ io.on('connection', (socket) => {
     on('agenda:move', (aid, dir) => store.agendaMove(aid, dir));
     on('agenda:now', (aid) => store.agendaNow(aid));
     on('countdown', (b) => store.setCountdown(b || {}));
+    on('birthday', (b) => store.setBirthday(b || {}));
+    on('birthday:clear', () => store.clearWishes());
   }
 });
 

@@ -41,6 +41,7 @@
   </header>
   <main id="main" class="main">
     <div id="t-react" class="tab">
+      <section id="bdCard" class="bdcard hidden"></section>
       <section id="cdCard" class="cdcard hidden" aria-live="off"></section>
       <section class="nowcard">
         <div class="caps nk"><span class="dot"></span>LIVE ON THE MAIN SCREEN</div>
@@ -90,6 +91,18 @@
     <button data-tab="drop"><i data-icon="drop"></i>Drop</button>
   </nav>
 </section>
+<div id="bdOv" class="bdov hidden" role="dialog" aria-modal="true" aria-labelledby="bdT">
+  <div class="bdbox">
+    <div class="bdpic"><img id="bdImg" alt=""><span id="bdInit" class="hidden"></span><em aria-hidden="true">🎂</em></div>
+    <div class="caps bdk">TODAY WE CELEBRATE</div>
+    <h2 id="bdT" class="serif goldtext bdt">Happy Birthday</h2>
+    <div id="bdName" class="bdname"></div>
+    <div id="bdNote" class="muted bdnote"></div>
+    <button id="bdWish" class="gb bdwish" type="button"></button>
+    <p id="bdDone" class="bddone hidden" role="status"></p>
+    <button id="bdLater" class="link" type="button">Later</button>
+  </div>
+</div>
 <div id="hnyOv" class="hnyov hidden" role="dialog" aria-modal="true" aria-label="Happy New Year">
   <canvas id="pfw" class="pfw" aria-hidden="true"></canvas>
   <div id="ovCount" class="ovcount"><div class="caps ovk">COUNTDOWN TO <span class="ovYear"></span></div><div id="ovNum" class="ovnum"></div></div>

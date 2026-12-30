@@ -24,9 +24,10 @@ socket.on('state', (s) => { S = s; counts = s.session.counts; render(); });
 socket.on('rx', (r) => { counts = r.counts; if (S) { S.session.people = r.people; renderCounts(); } spawn(r.c); });
 socket.on('burst', showBurst);
 socket.on('wrap', showWrap);
+socket.on('wish', () => { if (S && S.tv.view === 'birthday') popCake(); });
 
-const LABEL = { react: 'REACTIONS', poll: 'LIVE POLL', agenda: 'AGENDA', focus: 'AGENDA', countdown: 'NEW YEAR' };
-const VIEWS = { react: 'react', poll: 'poll', agenda: 'agenda', focus: 'focus', countdown: 'count' };
+const LABEL = { react: 'REACTIONS', poll: 'LIVE POLL', agenda: 'AGENDA', focus: 'AGENDA', countdown: 'NEW YEAR', birthday: 'BIRTHDAY' };
+const VIEWS = { react: 'react', poll: 'poll', agenda: 'agenda', focus: 'focus', countdown: 'count', birthday: 'bday' };
 
 function render() {
   const s = S;
@@ -38,7 +39,7 @@ function render() {
   $('#online').textContent = s.online;
   for (const [k, v] of Object.entries(VIEWS)) $('#v-' + v).classList.toggle('hidden', s.tv.view !== k);
   renderNow(); renderCounts(); renderPoll(); renderAgenda(); renderFocus();
-  cdKey = null; tickCountdown();
+  cdKey = null; tickCountdown(); renderBirthday();
   if (s.burst && burstOk()) showBurst(s.burst); else hideBurst();
   if (s.wrap && s.tv.view === 'react') showWrap(s.wrap); else showWrap(null);
 }
@@ -134,9 +135,45 @@ setInterval(tickCountdown, 100);
 // Bursts: on Reactions, and on the countdown only after midnight (never over the last seconds).
 const burstOk = () => S && (S.tv.view === 'react' || (S.tv.view === 'countdown' && cdLeft() <= 0));
 
+// ---------- Birthday wish ----------
+const bfw = fireworks($('#bfw'), { rate: 0.7, scale: 1.6, isLight: () => document.body.classList.contains('th-light') });
+const seenWishes = new Set(); let bdId = null;
+function renderBirthday() {
+  const on = S.tv.view === 'birthday'; const b = S.birthday;
+  if (!on) { if (bfw.running) bfw.stop(); $('#confetti').innerHTML = ''; return; }
+  if (!reducedMotion()) { if (!bfw.running) bfw.start(); if (!$('#confetti').childElementCount) makeConfetti(); }
+  const img = $('#bImg');
+  if (b.photo) { if (img.getAttribute('src') !== b.photo) img.src = b.photo; img.alt = b.name; img.classList.remove('hidden'); $('#bInit').classList.add('hidden'); }
+  else { img.classList.add('hidden'); img.removeAttribute('src'); $('#bInit').textContent = (b.name || '?').charAt(0).toUpperCase(); $('#bInit').classList.remove('hidden'); }
+  const n = $('#bName'); n.textContent = b.name || 'Birthday star'; n.classList.toggle('long', (b.name || '').length > 16);
+  $('#bNote').textContent = b.note || '';
+  $('#bCount').textContent = fmtNum(b.count);
+  if (bdId !== b.id) { bdId = b.id; seenWishes.clear(); b.wishes.forEach((w) => seenWishes.add(w.at + w.name)); } // no slide-in for wishes already there
+  $('#bList').innerHTML = b.wishes.length ? b.wishes.slice(0, 14).map((w) => {
+    const k = w.at + w.name; const isNew = !seenWishes.has(k); seenWishes.add(k);
+    return `<div class="bw${isNew ? ' new' : ''}"><span>🎂</span><b>${esc(w.name)}</b></div>`;
+  }).join('') : '<div class="bempty">Be the first to wish!</div>';
+}
+function makeConfetti() {
+  const colors = ['#E9B949', '#B3202B', '#F8DA8B', '#C8901F', '#FFF3DC', '#7A0F17', '#E0701A'];
+  $('#confetti').innerHTML = Array.from({ length: 70 }, (_, i) => {
+    const d = 6 + Math.random() * 6;
+    return `<span class="cf" style="left:${Math.random() * 100}%;background:${colors[i % colors.length]};animation-duration:${d}s;animation-delay:${-Math.random() * d}s;width:${8 + Math.random() * 10}px;height:${14 + Math.random() * 14}px"></span>`;
+  }).join('');
+}
+function popCake() { // a little burst of cakes when a wish arrives
+  if (reducedMotion()) return;
+  const box = $('#floats');
+  for (let i = 0; i < 3; i++) {
+    const el = document.createElement('span'); el.className = 'fl'; el.textContent = ['🎂', '🎉', '🎈'][i];
+    const dur = 4 + Math.random() * 2; el.style.cssText = `left:${55 + Math.random() * 15}%;font-size:${50 + Math.round(Math.random() * 24)}px;animation-duration:${dur}s`;
+    box.appendChild(el); setTimeout(() => el.remove(), dur * 1000 + 300);
+  }
+}
+
 // Small floating emojis for every reaction.
 function spawn(c) {
-  if (!S || !['react', 'countdown'].includes(S.tv.view) || reducedMotion()) return;
+  if (!S || !['react', 'countdown', 'birthday'].includes(S.tv.view) || reducedMotion()) return;
   const box = $('#floats');
   for (const [e, n] of Object.entries(c)) {
     for (let i = 0; i < Math.min(n, 6); i++) {

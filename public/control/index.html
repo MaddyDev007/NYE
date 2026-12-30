@@ -38,7 +38,7 @@
     <span class="pvtag"><span class="dot"></span>TV live</span>
   </div>
   <div class="lbmid">
-    <div class="lbhead"><span class="lbl2">Show on TV</span><span class="hint">Keys 1 to 5</span></div>
+    <div class="lbhead"><span class="lbl2">Show on TV</span><span class="hint">Keys 1 to 6</span></div>
     <div id="tvSwitch" class="seg" role="group" aria-label="What the TV shows"></div>
     <div id="lbStatus" class="lbstatus"></div>
   </div>
@@ -70,6 +70,17 @@
         <section class="card"><h2 class="ck">Poll</h2><div id="homePoll"></div></section>
         <section class="card"><h2 class="ck">Agenda</h2><div id="homeAgenda"></div></section>
         <section class="card cdcard"><h2 class="ck">New Year countdown</h2><div id="homeCd"></div></section>
+        <section class="card bdcard"><h2 class="ck">Birthday wish</h2>
+          <div class="bdrow mt"><div id="bdPrev" class="bdprev"></div>
+            <div class="bdfields">
+              <input id="bdName" class="in" maxlength="40" placeholder="Name, e.g. Sudalaimani" aria-label="Birthday person's name">
+              <input id="bdNote" class="in" maxlength="60" placeholder="Short note, e.g. Turns 24 today!" aria-label="Short note">
+              <div class="rowwrap"><label class="b sm filebtn">Choose photo<input id="bdFile" type="file" accept="image/*" hidden></label><span id="bdFileName" class="muted sm"></span></div>
+            </div></div>
+          <p id="bdErr" class="err msg" role="alert"></p>
+          <div class="rowwrap mt"><button class="b" id="bdSave">Save</button><button class="b g" id="bdShow">Save &amp; show on TV</button></div>
+          <div id="bdWishes" class="note"></div>
+        </section>
         <section class="card"><h2 class="ck">TV look</h2>
           <div class="seg seg2 mt" role="group" aria-label="TV look"><button class="sb" data-tvtheme="light">Light</button><button class="sb" data-tvtheme="dark">Dark</button></div>
           <p class="note">The countdown and Happy New Year screen follow this look too.</p></section>

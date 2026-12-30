@@ -39,7 +39,7 @@ The header always shows: TV connected, people online, what is on TV now, and the
 The bar at the top stays on screen on every tab:
 
 - **TV live:** a small live copy of the TV, so the operator sees exactly what the room sees.
-- **Show on TV:** five buttons: **1 Reactions · 2 Poll · 3 Agenda · 4 One item · 5 Countdown**. The keyboard keys **1 to 5** do the same.
+- **Show on TV:** six buttons: **1 Reactions · 2 Poll · 3 Agenda · 4 One item · 5 Countdown · 6 Birthday**. The keyboard keys **1 to 6** do the same.
 - One status line: what is playing, what is next, reactions and people, and poll votes.
 - Big buttons: **▶ Play next** (the top voted item), **End session**, and **End poll** while a poll is open.
 - Every action shows a short message at the bottom, for example "TV: Poll".
@@ -51,7 +51,8 @@ The bar at the top stays on screen on every tab:
 - **Poll:** the question and votes, with **End poll & show result** and **Show on TV**.
 - **Agenda:** on now and up next. **Move to next item**, **Show next on TV**, **Show list on TV**.
 - **New Year countdown:** time left to midnight, a switch for "TV switches by itself 1 minute before midnight" (on by default), **Show countdown on TV** and **Rehearse on TV (20 sec)** / **Stop rehearsal**.
-- **TV look:** Light or Dark. The countdown follows it too.
+- **Birthday wish:** name, a short note and a photo (cropped to a square on the laptop, then saved on the server only, never in git). **Save & show on TV** puts it on the TV. The card shows the wish count and the names. **Clear wishes** starts over. Changing the name starts a new birthday with no wishes.
+- **TV look:** Light or Dark. The countdown and birthday follow it too.
 
 ### C2 · One agenda item on TV
 

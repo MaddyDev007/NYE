@@ -146,3 +146,26 @@ body { min-height: 100dvh; }
 .th-light .ovnum { color: #B3202B; text-shadow: 0 8px 30px rgba(179, 32, 43, .3); }
 .th-light .ovy { background: var(--goldtext); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 8px 24px rgba(154, 103, 18, .3)); }
 .th-light .ovclose { background: rgba(255, 255, 255, .7); border-color: #C8901F; color: #7E520C; }
+
+/* Birthday wish */
+.bdcard { margin-bottom: 12px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--card); border: 1.5px solid #E9B949; box-shadow: 0 6px 20px rgba(154, 103, 18, .14); }
+.bdcard img, .bdcard .ini { width: 52px; height: 52px; flex: none; border-radius: 50%; object-fit: cover; border: 2px solid #E9B949; }
+.bdcard .ini { display: flex; align-items: center; justify-content: center; font: 700 22px Cinzel, serif; color: var(--gold2); }
+.bdcard .tx { flex: 1; min-width: 0; }
+.bdcard .k { font: 700 11px Cinzel, serif; letter-spacing: .18em; color: var(--gold2); }
+.bdcard .n { font-weight: 600; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bdcard button { flex: none; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 0; background: var(--fill); color: #1A0E05; font-weight: 600; }
+.bdcard button:disabled { background: var(--soft); color: var(--muted); }
+.bdov { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(20, 10, 5, .55); backdrop-filter: blur(4px); animation: fadein .25s ease-out; }
+.bdbox { width: 100%; max-width: 360px; padding: 26px 22px 18px; border-radius: 20px; background: var(--card); border: 1.5px solid #E9B949; text-align: center; box-shadow: 0 20px 60px rgba(0, 0, 0, .3); display: flex; flex-direction: column; align-items: center; }
+.th-light .bdbox { background: linear-gradient(180deg, #FFFDF8, #FBF1DE); }
+.bdpic { position: relative; width: 150px; height: 150px; border-radius: 50%; padding: 6px; background: conic-gradient(#F8DA8B, #C8901F, #FFF3DC, #B9832A, #F8DA8B); }
+.bdpic img, .bdpic span { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 4px solid var(--card); display: flex; align-items: center; justify-content: center; background: var(--card); font: 700 54px Cinzel, serif; color: var(--gold2); }
+.bdpic em { position: absolute; right: -6px; bottom: 0; width: 48px; height: 48px; border-radius: 50%; background: var(--card); border: 2px solid #E9B949; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 26px; }
+.bdk { margin-top: 16px; font-size: 11px; letter-spacing: .24em; color: var(--gold2); }
+.bdt { margin: 6px 0 0; font-size: 40px; line-height: 1.1; }
+.bdname { margin-top: 4px; font-size: 22px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.bdnote { margin-top: 4px; font-size: 14px; }
+.bdwish { margin-top: 18px; }
+.bddone { margin: 18px 0 0; font-weight: 600; color: var(--ok); }
+.bdbox .link { margin-top: 10px; }

@@ -125,6 +125,13 @@ When Control allows many options, the line says "Choose all you like" and the bo
 - The card and the full screen follow the phone's Light/Dark theme.
 - Phones always use the real midnight. A rehearsal in Control does not show on phones.
 
+### P12 · Birthday wish
+
+- When Control shows the birthday on the TV, every phone gets a **Happy Birthday** pop-up with the photo, the name and **Wish (name) 🎂**.
+- Tap it: "Sent! Your name is on the TV". The pop-up closes. **Later** closes it without wishing.
+- While the birthday is on the TV, a card at the top of React has the photo and a **Wish 🎂** button. After wishing it shows **Wished ✓**.
+- One wish per person.
+
 ## 3. What the phone sends and gets
 
 | The phone sends | The phone gets |

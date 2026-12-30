@@ -106,6 +106,13 @@ All counts go back to zero for the next person, song or video. The totals from T
 - A **rehearsal** (a 20 second countdown) shows a small REHEARSAL tag. Phones do not see a rehearsal.
 - Every screen asks the server for its time, so the TV, phones and Control reach zero together.
 
+### T10 · Birthday wish
+
+- Big round photo with a turning gold ring and a cake badge, **Happy Birthday**, the name and the note.
+- Confetti and soft fireworks. They follow the TV look.
+- A **Wishes** panel on the right with the count. Each new name slides in at the top, and a few 🎂🎉🎈 float up.
+- Shown with key **6** or **Save & show on TV** in Control.
+
 ## 3. Where the data comes from
 
 | What the TV shows | Comes from |

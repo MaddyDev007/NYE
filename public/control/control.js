@@ -10,8 +10,8 @@ const TPL = {
   perf: { q: 'Best performance tonight? Pick all you loved', multi: true, opts: ['', '', ''] },
   blank: { q: '', multi: false, opts: ['', ''] }
 };
-// What the TV can show, in key order 1 to 5.
-const VIEWS = [['react', 'Reactions'], ['poll', 'Poll'], ['agenda', 'Agenda'], ['focus', 'One item'], ['countdown', 'Countdown']];
+// What the TV can show, in key order 1 to 6.
+const VIEWS = [['react', 'Reactions'], ['poll', 'Poll'], ['agenda', 'Agenda'], ['focus', 'One item'], ['countdown', 'Countdown'], ['birthday', 'Birthday']];
 const VIEW_NAME = Object.fromEntries(VIEWS);
 const ups = (n) => `${n} upvote${n === 1 ? '' : 's'}`;
 
@@ -29,6 +29,7 @@ function connect(key) {
   socket.on('state', (s) => { const first = !S; S = s; if (first) showApp(); render(); });
   socket.on('rx', (r) => { if (!S) return; Object.assign(S.session, { counts: r.counts, people: r.people, total: r.total }); renderSessionBits(); renderLiveStatus(); });
   socket.on('wrap', (w) => { if (w) { ui.ended = w; renderEnded(); } });
+  socket.on('wish', (w) => { if (S && S.tv.view === 'birthday') toast(`🎂 ${w.name} wished`); });
 }
 function showGate(msg) { $('#appRoot').classList.add('hidden'); $('#keyGate').classList.remove('hidden'); $('#keyErr').textContent = msg || ''; $('#keyIn').focus(); }
 function showApp() {
@@ -121,6 +122,7 @@ function renderLiveStatus() {
   if (S.queue[0]) bits.push(`Next: <b>${esc(S.queue[0].title)}</b> (${S.queue[0].votes}▲)`);
   bits.push(`<b>${fmtNum(S.session.total)}</b> reactions from ${S.session.people} / ${room()}`);
   if (S.poll && S.poll.status === 'open') bits.push(`Poll open · <b>${S.poll.voters}</b> voted`);
+  if (S.tv.view === 'birthday') bits.push(`Birthday · <b>${S.birthday.count}</b> wishes`);
   $('#lbStatus').innerHTML = bits.join(' · ');
 }
 
@@ -155,8 +157,43 @@ function renderHome() {
   tickCd();
 
   document.querySelectorAll('[data-tvtheme]').forEach((b) => b.classList.toggle('on', b.dataset.tvtheme === S.tv.theme));
+  renderBirthday();
   renderSessionBits();
 }
+
+// Birthday: the form stays as typed; only the preview and the wish list follow the server.
+const bd = { photo: null, loadedId: undefined };
+function renderBirthday() {
+  const b = S.birthday;
+  if (bd.loadedId !== b.id) { bd.loadedId = b.id; if (document.activeElement !== $('#bdName')) $('#bdName').value = b.name; if (document.activeElement !== $('#bdNote')) $('#bdNote').value = b.note; }
+  if (!bd.photo) $('#bdPrev').innerHTML = b.photo ? `<img src="${esc(b.photo)}" alt="">` : `<span>${esc((b.name || '🎂').charAt(0).toUpperCase())}</span>`;
+  $('#bdWishes').innerHTML = b.name
+    ? `<b class="ink">${fmtNum(b.count)}</b> ${b.count === 1 ? 'wish' : 'wishes'} so far${b.count ? ' · <button class="b sm" data-act="clearWishes">Clear wishes</button>' : ''}${b.wishes.length ? `<div class="wl">${b.wishes.slice(0, 12).map((w) => `<span>${esc(w.name)}</span>`).join('')}</div>` : ''}`
+    : 'Phones get a "Happy Birthday" pop-up with a Wish button when this shows on the TV. Names appear on the TV as they wish.';
+}
+// Shrink the photo to a 720 px square on this laptop before sending.
+async function squarePhoto(file) {
+  const img = await createImageBitmap(file);
+  const side = Math.min(img.width, img.height); const size = Math.min(720, side);
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
+  return c.toDataURL('image/jpeg', 0.86);
+}
+$('#bdFile').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  try { bd.photo = await squarePhoto(f); $('#bdPrev').innerHTML = `<img src="${bd.photo}" alt="">`; $('#bdFileName').textContent = f.name + ' (not saved yet)'; $('#bdErr').textContent = ''; }
+  catch { $('#bdErr').textContent = 'Could not read that photo. Try a JPG or PNG.'; }
+});
+async function saveBirthday(show) {
+  const body = { name: $('#bdName').value, note: $('#bdNote').value };
+  if (bd.photo) body.photo = bd.photo;
+  const r = await emit('birthday', body);
+  if (!r.ok) { $('#bdErr').textContent = r.error || 'Could not save.'; return; }
+  bd.photo = null; $('#bdFile').value = ''; $('#bdFileName').textContent = ''; $('#bdErr').textContent = '';
+  if (show) showOnTv('birthday'); else toast('Birthday saved');
+}
+$('#bdSave').addEventListener('click', () => saveBirthday(false));
+$('#bdShow').addEventListener('click', () => saveBirthday(true));
 function tickCd() {
   const el = $('#cdLeft'); if (!S || !el) return;
   const c = S.countdown; const left = c.to - now(); const p = cdParts(left);
@@ -298,6 +335,7 @@ document.addEventListener('click', async (e) => {
     case 'rehearse': return emit('countdown', { rehearse: 20 }, 'Rehearsal: 20 second countdown on the TV');
     case 'stopRehearsal': return emit('countdown', { real: true }, 'Back to the real countdown');
     case 'closeEnded': ui.ended = null; return renderEnded();
+    case 'clearWishes': if (confirm('Clear all birthday wishes?')) emit('birthday:clear', undefined, 'Wishes cleared'); return;
   }
 });
 

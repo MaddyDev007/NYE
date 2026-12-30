@@ -114,7 +114,7 @@ function render() {
   const key = S.session.startedAt;
   if (ui.sessionKey !== key) { ui.sessionKey = key; ui.mine = 0; }
   renderReact(); renderPoll(); renderVote();
-  renderPreview(); tickCountdown();
+  renderPreview(); tickCountdown(); renderBirthday();
 }
 
 // React
@@ -137,6 +137,45 @@ function react(e) {
   const el = document.createElement('span'); el.textContent = e; el.style.left = (8 + Math.random() * 78) + '%';
   box.appendChild(el); setTimeout(() => el.remove(), 1350);
 }
+
+// ---------- Birthday wish ----------
+// When Control shows the birthday on the TV, each phone gets one pop-up and a card to send one wish.
+const firstName = (n) => String(n || '').split(' ')[0];
+function bdPic(b, cls) { return b.photo ? `<img src="${esc(b.photo)}" alt="${esc(b.name)}"${cls ? ` class="${cls}"` : ''}>` : `<span class="ini">${esc((b.name || '?').charAt(0).toUpperCase())}</span>`; }
+function renderBirthday() {
+  const b = S.birthday; const on = S.tv.view === 'birthday' && !!b.name;
+  const card = $('#bdCard'); card.classList.toggle('hidden', !on);
+  if (on) card.innerHTML = `${bdPic(b)}<div class="tx"><div class="k">BIRTHDAY 🎂</div><div class="n">${esc(b.name)}</div></div><button type="button" data-bdwish ${b.mine ? 'disabled' : ''}>${b.mine ? 'Wished ✓' : 'Wish 🎂'}</button>`;
+  const seen = JSON.parse(localStorage.getItem('eve-bd-seen') || '[]');
+  if (on && !b.mine && !seen.includes(b.id) && $('#bdOv').classList.contains('hidden')) openBirthday(b);
+  if (!on && !$('#bdOv').classList.contains('hidden')) closeBirthday();
+}
+function openBirthday(b) {
+  const img = $('#bdImg');
+  if (b.photo) { img.src = b.photo; img.alt = b.name; img.classList.remove('hidden'); $('#bdInit').classList.add('hidden'); }
+  else { img.classList.add('hidden'); $('#bdInit').textContent = (b.name || '?').charAt(0).toUpperCase(); $('#bdInit').classList.remove('hidden'); }
+  $('#bdName').textContent = b.name; $('#bdNote').textContent = b.note || '';
+  $('#bdWish').textContent = `Wish ${firstName(b.name)} 🎂`; $('#bdWish').classList.remove('hidden'); $('#bdDone').classList.add('hidden');
+  $('#bdOv').classList.remove('hidden'); $('#bdWish').focus();
+  if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
+}
+function closeBirthday() {
+  $('#bdOv').classList.add('hidden');
+  if (S && S.birthday.id) { const seen = JSON.parse(localStorage.getItem('eve-bd-seen') || '[]'); if (!seen.includes(S.birthday.id)) localStorage.setItem('eve-bd-seen', JSON.stringify([...seen, S.birthday.id].slice(-10))); }
+}
+function sendWish() {
+  if (!socket || !S) return;
+  socket.emit('birthday:wish', (r) => {
+    if (!r || !r.ok) { $('#bdDone').textContent = (r && r.error) || 'Could not send. Try again.'; $('#bdDone').classList.remove('hidden'); return; }
+    $('#bdWish').classList.add('hidden');
+    $('#bdDone').textContent = `Sent! Your name is on the TV 🎉`; $('#bdDone').classList.remove('hidden');
+    if (navigator.vibrate) navigator.vibrate(30);
+    setTimeout(closeBirthday, 1800);
+  });
+}
+$('#bdWish').addEventListener('click', sendWish);
+$('#bdLater').addEventListener('click', closeBirthday);
+document.addEventListener('click', (e) => { if (e.target.closest('[data-bdwish]')) sendWish(); });
 
 // ---------- New Year countdown ----------
 // The card shows in the last 30 minutes (or when the TV shows the countdown); the full screen takes over for the last 10 seconds.

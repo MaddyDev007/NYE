@@ -5,6 +5,7 @@ const crypto = require('crypto');
 const cfg = require('./config');
 
 const FILE = path.join(cfg.DATA, 'state.json');
+const PHOTOS = path.join(cfg.DATA, 'photos');
 const EMOJIS = ['😂', '🔥', '😍', '👏', '🎉', '😮'];
 const LINES = { '😂': 'THE WHOLE ROOM IS LAUGHING', '🔥': 'THE ROOM IS ON FIRE', '😍': 'SO MUCH LOVE', '👏': 'STANDING OVATION', '🎉': 'PARTY MODE', '😮': 'MIND BLOWN' };
 const TYPES = ['Song', 'Video', 'Reel', 'Photo'];
@@ -29,6 +30,7 @@ function defaults() {
     session: freshSession(), history: [],
     rules: { people: 3, secs: 2, cool: 10 }, autoEnd: true,
     countdown: { auto: true, autoDone: false, testTo: null },
+    birthday: { id: null, name: '', note: '', photo: null, wishes: [] },
     agenda: [
       ['7:00 PM', 'Welcome & ice-breakers', 'Find your team table'], ['7:40 PM', 'Team awards', 'Best moments of 2026'],
       ['8:00 PM', 'Eve Dinner', 'Main course & dessert'], ['9:00 PM', 'Song & reel requests', 'Top-voted drops play first'],
@@ -53,7 +55,7 @@ class EventStore {
     this.wrap = null;
     this.tick = zero();        // reactions since last tick
     this.buckets = new Map();  // email -> { n, t } rate limit
-    this.listeners = { change: [], burst: [], wrap: [] };
+    this.listeners = { change: [], burst: [], wrap: [], wish: [] };
   }
 
   on(ev, fn) { this.listeners[ev].push(fn); }
@@ -238,11 +240,48 @@ class EventStore {
 
   // ---------- TV and settings ----------
   setTv(body) {
-    if (['react', 'poll', 'agenda', 'focus', 'countdown'].includes(body.view)) this.s.tv.view = body.view;
+    if (['react', 'poll', 'agenda', 'focus', 'countdown', 'birthday'].includes(body.view)) this.s.tv.view = body.view;
     if (body.focusId && this.s.agenda.some((a) => a.id === body.focusId)) { this.s.tv.focusId = body.focusId; this.s.tv.view = 'focus'; }
     if (body.theme === 'light' || body.theme === 'dark') this.s.tv.theme = body.theme;
     this.changed();
   }
+  // ---------- Birthday wish ----------
+  // Control sets the name, a short note and a photo; phones send one wish each; the TV lists who wished.
+  setBirthday(body) {
+    const b = this.s.birthday;
+    if (body.name !== undefined) {
+      const name = str(body.name, 40);
+      if (!name) return { ok: false, error: 'Type the birthday person\'s name.' };
+      if (name !== b.name) { b.name = name; b.id = id(); b.wishes = []; }
+    }
+    if (body.note !== undefined) b.note = str(body.note, 60);
+    if (body.photo) {
+      const m = /^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$/.exec(String(body.photo));
+      if (!m) return { ok: false, error: 'Use a JPG, PNG or WebP photo.' };
+      const buf = Buffer.from(m[2], 'base64');
+      if (buf.length > 1.5 * 1024 * 1024) return { ok: false, error: 'The photo is too big. Pick a smaller one.' };
+      fs.mkdirSync(PHOTOS, { recursive: true });
+      const file = `bday-${Date.now()}.${m[1] === 'jpeg' ? 'jpg' : m[1]}`;
+      fs.writeFileSync(path.join(PHOTOS, file), buf);
+      if (b.photo) fs.rmSync(path.join(PHOTOS, b.photo), { force: true });
+      b.photo = file;
+    }
+    if (body.removePhoto && b.photo) { fs.rmSync(path.join(PHOTOS, b.photo), { force: true }); b.photo = null; }
+    this.changed();
+    return { ok: true };
+  }
+  birthdayWish(email) {
+    const b = this.s.birthday;
+    if (!b.name) return { ok: false, error: 'No birthday right now.' };
+    if (b.wishes.some((w) => w.email === email)) return { ok: true, already: true };
+    const w = { email, name: this.s.users[email]?.name || email.split('@')[0], at: Date.now() };
+    b.wishes.push(w); if (b.wishes.length > 1000) b.wishes.shift();
+    this.emit('wish', { name: w.name, count: b.wishes.length });
+    this.changed();
+    return { ok: true };
+  }
+  clearWishes() { this.s.birthday.wishes = []; this.changed(); }
+
   // ---------- New Year countdown ----------
   countdownTarget() { return this.s.countdown.testTo || cfg.COUNTDOWN_TO; }
   setCountdown(body) {
@@ -293,6 +332,13 @@ class EventStore {
       poll: p ? { id: p.id, q: p.q, multi: p.multi, opts: p.opts, status: p.status, voters: Object.keys(p.votes).length, counts: showCounts ? counts : null, mine: email ? p.votes[email] || null : null } : null,
       session: { what: ses.what, counts: ses.counts, people: ses.people.length, total: total(ses.counts), startedAt: ses.startedAt },
       burst: this.burst, wrap: this.wrap, rules: s.rules,
+      birthday: {
+        id: s.birthday.id, name: s.birthday.name, note: s.birthday.note,
+        photo: s.birthday.photo ? '/photos/' + s.birthday.photo : null,
+        count: s.birthday.wishes.length,
+        wishes: s.birthday.wishes.slice(-40).reverse().map((w) => ({ name: w.name, at: w.at })),
+        mine: email ? s.birthday.wishes.some((w) => w.email === email) : false
+      },
       countdown: {
         to: role === 'phone' ? cfg.COUNTDOWN_TO : this.countdownTarget(), real: cfg.COUNTDOWN_TO,
         year: cfg.COUNTDOWN_YEAR, rehearsal: role !== 'phone' && !!s.countdown.testTo, auto: s.countdown.auto
@@ -313,4 +359,4 @@ class EventStore {
   }
 }
 
-module.exports = { EventStore, EMOJIS };
+module.exports = { EventStore, EMOJIS, PHOTOS };
