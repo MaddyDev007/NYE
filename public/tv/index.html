@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eve Night · TV</title>
+<link rel="stylesheet" href="/shared/theme.css">
+<link rel="stylesheet" href="/assets/tv/tv.css">
+</head>
+<body class="th-light">
+<div id="stage" class="stage">
+  <div class="velvet" aria-hidden="true"></div>
+  <div class="bokeh b1" aria-hidden="true"></div><div class="bokeh b2" aria-hidden="true"></div><div class="bokeh b3" aria-hidden="true"></div>
+  <div class="frame1" aria-hidden="true"></div><div class="frame2" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="brand caps">HASH8 · NEW YEAR'S EVE</div>
+    <div class="vlabel caps"><span class="rule"></span><span id="viewLabel">REACTIONS</span><span class="rule"></span></div>
+    <div class="meta"><span><b id="online">0</b> in the room</span><span id="clock" class="clock"></span></div>
+  </header>
+
+  <section id="v-react" class="view">
+    <div class="nowwrap">
+      <div class="pill caps"><span class="dot"></span>NOW ON THE MAIN SCREEN</div>
+      <div id="nowType" class="ntype caps"></div>
+      <h1 id="nowTitle" class="ntitle serif goldtext"></h1>
+      <div id="nowBy" class="nby"></div>
+    </div>
+    <div id="floats" class="floats" aria-hidden="true"></div>
+    <div class="counts">
+      <div id="emoCounts" class="emocounts"></div>
+      <div class="people"><b id="people">0 / 0</b>people reacting</div>
+    </div>
+  </section>
+
+  <section id="v-poll" class="view hidden">
+    <div class="pollhead">
+      <div class="pill caps"><span id="pollDot" class="dot"></span><span id="pollTag">VOTING OPEN</span></div>
+      <div id="pollHow" class="pollhow"></div>
+    </div>
+    <h1 id="pollQ" class="pollq serif"></h1>
+    <div id="pollOpts" class="pollopts"></div>
+    <div class="pollfoot"><div class="bar"><div id="pollBar"></div></div><div id="pollLine" class="caps pollline"></div></div>
+  </section>
+
+  <section id="v-agenda" class="view hidden">
+    <div class="aghead"><div class="caps agdate">31 DECEMBER 2026</div><h1 class="serif agtitle">Tonight's Agenda</h1></div>
+    <div id="agList" class="aglist"></div>
+  </section>
+
+  <section id="v-focus" class="view hidden">
+    <div class="fwrap">
+      <div class="flabel caps"><span class="rule"></span><span id="fLabel">UP NEXT</span><span class="rule"></span></div>
+      <h1 id="fTitle" class="ftitle serif goldtext"></h1>
+      <div id="fNote" class="fnote"></div>
+      <div id="fTime" class="ftime caps"></div>
+      <div id="fAfter" class="fafter"></div>
+    </div>
+  </section>
+
+  <div id="burst" class="burst hidden" aria-live="polite"></div>
+  <div id="wrap" class="wrapov hidden" aria-live="polite"></div>
+  <div id="offline" class="offline hidden">Reconnecting to the laptop…</div>
+</div>
+<script src="/socket.io/socket.io.min.js"></script>
+<script type="module" src="/assets/tv/tv.js"></script>
+</body>
+</html>

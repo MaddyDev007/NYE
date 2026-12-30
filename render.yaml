@@ -1,0 +1,33 @@
+# Render Blueprint: Dashboard › New › Blueprint › pick this GitHub repo.
+services:
+  - type: web
+    name: eve-night
+    runtime: node
+    # Starter is needed for the disk. The disk keeps event data (logins, polls, media) through restarts and deploys.
+    plan: starter
+    region: singapore
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    disk:
+      name: eve-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: DATA_DIR
+        value: /var/data
+      - key: ALLOWED_DOMAIN
+        value: hash8.io
+      - key: ROOM_SIZE
+        value: "58"
+      - key: CONTROL_KEY
+        generateValue: true
+      - key: LOGIN_CODE
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false

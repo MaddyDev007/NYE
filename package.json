@@ -1,0 +1,24 @@
+{
+  "name": "eve-night",
+  "version": "1.0.0",
+  "private": true,
+  "description": "hash8 New Year's Eve event apps: TV screen, Control (laptop) and Participant (phone)",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "local": "bash scripts/start.sh",
+    "tunnel": "bash scripts/start.sh tunnel",
+    "reset": "node -e \"const p=require('path').resolve(process.env.DATA_DIR||'data','state.json');require('fs').rmSync(p,{force:true});console.log('Event data cleared. Logins, polls, media and sessions start fresh.')\"",
+    "check": "node --check src/index.js && node --check src/config.js && node --check src/auth.js && node --check src/event.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "nodemailer": "^7.0.0",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.1"
+  }
+}

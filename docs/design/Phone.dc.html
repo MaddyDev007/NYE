@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eve Night · Participant</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&amp;family=Jost:wght@400;500;600&amp;family=Playfair+Display:ital,wght@1,600;1,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.th-dark{--root:radial-gradient(ellipse at 50% 0%,#2A160C 0%,#0F0806 50%,#0A0605 100%);--ink:#FFF3DC;--gold:#E9B949;--gold2:#F8DA8B;--muted:#CDB98F;--dim:#A8946C;--card:rgba(21,12,9,.9);--soft:rgba(255,243,220,.05);--field:#0F0806;--bar:#0D0705;--head:rgba(10,6,5,.7);--fill:#E9B949;--err:#FF9A8F;--ok:#B9E3A8;--goldtext:linear-gradient(180deg,#FFE9A8 0%,#EDBE52 55%,#B9832A 100%);--scrim:radial-gradient(circle at 50% 50%,rgba(10,6,5,.2),rgba(10,6,5,.75) 60%);--scrim2:rgba(7,4,3,.82);--velvet:radial-gradient(circle at 0% 100%,rgba(122,15,23,.45),transparent 30%),radial-gradient(circle at 100% 0%,rgba(122,15,23,.35),transparent 26%)}
+.th-light{--root:radial-gradient(ellipse at 50% 0%,#FFFDF8 0%,#FAF1E1 55%,#F3E5CE 100%);--ink:#2A140C;--gold:#9A6712;--gold2:#7E520C;--muted:#6B5236;--dim:#7A6248;--card:#FFFFFF;--soft:rgba(110,70,20,.06);--field:#FFFFFF;--bar:#FFFBF4;--head:rgba(255,251,244,.88);--fill:#E9B949;--err:#A3121E;--ok:#2F6B22;--goldtext:linear-gradient(180deg,#C8901F 0%,#9A6712 55%,#6E4708 100%);--scrim:radial-gradient(circle at 50% 50%,rgba(251,245,234,.3),rgba(251,245,234,.88) 60%);--scrim2:rgba(251,245,234,.9);--velvet:radial-gradient(circle at 0% 100%,rgba(122,15,23,.18),transparent 28%),radial-gradient(circle at 100% 0%,rgba(122,15,23,.12),transparent 24%)}
+a{color:var(--gold2)}a:hover{color:var(--ink)}
+.in{font:400 16px Jost,sans-serif;height:50px;width:100%;box-sizing:border-box;padding:0 14px;border-radius:10px;border:1px solid rgba(233,185,73,.4);background:var(--field);color:var(--ink)}
+.in:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.gb{width:100%;height:52px;border:0;border-radius:12px;background:linear-gradient(180deg,#f8da8b,#e0ac3a);color:#1A0E05;font:600 17px Jost,sans-serif;cursor:pointer}
+.ch{height:44px;padding:0 14px;border-radius:22px;font:500 14px Jost,sans-serif;cursor:pointer}
+@keyframes up{0%{transform:translateY(0) scale(.6);opacity:1}100%{transform:translateY(-260px) scale(1.3);opacity:0}}
+@keyframes livedot{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes drop{0%{transform:translateY(-30px);opacity:0}100%{transform:none;opacity:1}}
+.up{position:absolute;bottom:0;animation:up 1.3s ease-out forwards}
+.dot{animation:livedot 1.4s ease-in-out infinite}
+.drop{animation:drop .35s ease-out}
+@media (prefers-reduced-motion: reduce){.up,.dot,.drop{animation:none}.up{opacity:0}}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--root); font-family: Jost, sans-serif; color: var(--ink)">
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: var(--velvet)"></div>
+
+  <sc-if value="{{isLogin}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; top: 14px; right: 14px; z-index: 2"><button onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(233,185,73,.4); background: var(--soft); color: var(--gold2); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{themeIcon}}"></path></svg></button></div>
+    <main style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 28px; box-sizing: border-box">
+      <div style="text-align: center">
+        <div style="font-family: Cinzel, serif; font-weight: 700; font-size: 12px; letter-spacing: .32em; color: var(--gold)">HASH8 · NEW YEAR'S EVE</div>
+        <h1 style="margin: 10px 0 0; font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 64px; line-height: 1; background: var(--goldtext); -webkit-background-clip: text; background-clip: text; color: transparent">Eve Night</h1>
+        <div style="margin: 14px auto 0; display: inline-flex; gap: 10px; padding: 8px 16px; border: 1px solid rgba(233,185,73,.5); border-radius: 22px; font-family: Cinzel, serif; font-size: 13px; letter-spacing: .1em; color: var(--gold2)">31 DEC 2026 · 7:00 PM</div>
+      </div>
+      <sc-if value="{{isEmail}}" hint-placeholder-val="{{true}}">
+        <div style="margin-top: 44px; display: flex; flex-direction: column; gap: 12px">
+          <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--muted)">Your work email<input class="in" type="email" value="{{email}}" onChange="{{setEmail}}" placeholder="name@hash8.io"></label>
+          <sc-if value="{{hasErr}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 14px; color: var(--err)">{{err}}</p></sc-if>
+          <button class="gb" onClick="{{sendCode}}">Send me a code</button>
+          <p style="margin: 4px 0 0; text-align: center; font-size: 13px; color: var(--dim)">Only @hash8.io emails can join. No password.</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{isCode}}" hint-placeholder-val="{{false}}">
+        <div style="margin-top: 44px; display: flex; flex-direction: column; gap: 12px">
+          <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--muted)">6-digit code sent to {{email}}<input class="in" inputmode="numeric" maxlength="6" value="{{code}}" onChange="{{setCode}}" placeholder="••••••" style="text-align: center; font-size: 26px; letter-spacing: .5em"></label>
+          <sc-if value="{{hasErr}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 14px; color: var(--err)">{{err}}</p></sc-if>
+          <button class="gb" onClick="{{join}}">Join the party</button>
+          <div style="display: flex; justify-content: space-between; font-size: 14px"><button onClick="{{backEmail}}" style="height: 44px; border: 0; background: none; color: var(--muted); font: 500 14px Jost, sans-serif; cursor: pointer">Change email</button><button onClick="{{resend}}" style="height: 44px; border: 0; background: none; color: var(--gold2); font: 500 14px Jost, sans-serif; cursor: pointer">Resend code</button></div>
+          <p style="margin: 0; text-align: center; font-size: 12px; color: var(--dim)">Demo: any 6 digits work</p>
+        </div>
+      </sc-if>
+    </main>
+  </sc-if>
+
+  <sc-if value="{{isApp}}" hint-placeholder-val="{{true}}">
+    <header style="position: absolute; left: 0; right: 0; top: 0; height: 58px; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; border-bottom: 1px solid rgba(233,185,73,.25); background: var(--head)">
+      <span style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 24px; color: var(--gold2)">Eve Night</span>
+      <span style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted)">{{tabTitle}}<button onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(233,185,73,.4); background: var(--soft); color: var(--gold2); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{themeIcon}}"></path></svg></button><span aria-label="Signed in as {{email}}" style="width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--gold); display: flex; align-items: center; justify-content: center; font-family: Cinzel, serif; font-weight: 700; color: var(--gold2)">{{initial}}</span></span>
+    </header>
+
+    <main style="position: absolute; left: 0; right: 0; top: 58px; bottom: 78px; overflow-y: auto; padding: 16px 18px 20px; box-sizing: border-box">
+
+      <sc-if value="{{isReact}}" hint-placeholder-val="{{true}}">
+        <section style="padding: 16px; border-radius: 14px; border: 1.5px solid rgba(233,185,73,.55); background: var(--card)">
+          <div style="display: flex; align-items: center; gap: 8px; font-family: Cinzel, serif; font-size: 11px; letter-spacing: .2em; color: var(--gold2)"><span class="dot" style="width: 8px; height: 8px; border-radius: 50%; background: #E0303C"></span>LIVE ON THE MAIN SCREEN</div>
+          <div style="margin-top: 10px; display: flex; align-items: center; gap: 8px"><span style="padding: 2px 7px; border-radius: 4px; border: 1px solid var(--gold); font: 700 10px Cinzel, serif; letter-spacing: .12em; color: var(--gold2)">{{nowItem.typeUp}}</span><span style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 22px; color: var(--ink)">{{nowItem.title}}</span></div>
+          <div style="margin-top: 4px; font-size: 13px; color: var(--muted)">dropped by {{nowItem.by}}</div>
+        </section>
+        <sc-if value="{{hasBanner}}" hint-placeholder-val="{{false}}">
+          <div class="drop" role="status" style="margin-top: 12px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; background: linear-gradient(90deg, #7A0F17, #3A0A0C); border: 1px solid var(--gold)"><span style="font-size: 28px">{{banner.e}}</span><span style="font-family: Cinzel, serif; font-weight: 700; font-size: 13px; letter-spacing: .08em; color: #f8da8b">{{banner.line}} · ×{{banner.n}} on TV</span></div>
+        </sc-if>
+        <div style="position: relative; margin-top: 16px">
+          <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 100%; height: 260px; pointer-events: none; overflow: hidden">
+            <sc-for list="{{floats}}" as="f" hint-placeholder-count="2"><span class="up" style="left: {{f.left}}%; font-size: 40px">{{f.e}}</span></sc-for>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+            <sc-for list="{{emos}}" as="m" hint-placeholder-count="6">
+              <button onClick="{{m.tap}}" aria-label="React {{m.name}}" style="height: 108px; border-radius: 16px; border: 1.5px solid rgba(233,185,73,.35); background: var(--card); color: var(--muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font: 500 13px Jost, sans-serif"><span style="font-size: 46px; line-height: 1">{{m.e}}</span>{{m.name}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <div style="padding: 12px; border-radius: 12px; background: var(--soft); text-align: center"><b style="font: 700 24px Cinzel, serif; color: var(--gold2)">{{mine}}</b><div style="font-size: 12px; color: var(--muted)">your taps</div></div>
+          <div style="padding: 12px; border-radius: 12px; background: var(--soft); text-align: center"><b style="font: 700 24px Cinzel, serif; color: var(--gold2)">{{room}}</b><div style="font-size: 12px; color: var(--muted)">whole room</div></div>
+        </div>
+        <p style="margin: 12px 0 0; text-align: center; font-size: 13px; line-height: 1.4; color: var(--dim)">Tap as much as you like. When 3 or more people tap the same one together, it goes big on the TV.</p>
+      </sc-if>
+
+      <sc-if value="{{isPoll}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; align-items: center; gap: 8px; font-family: Cinzel, serif; font-size: 11px; letter-spacing: .2em; color: var(--gold2)"><sc-if value="{{pollOpen}}" hint-placeholder-val="{{true}}"><span class="dot" style="width: 8px; height: 8px; border-radius: 50%; background: #E0303C"></span></sc-if>{{pollTag}}</div>
+        <h2 style="margin: 8px 0 4px; font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 26px; line-height: 1.2; color: var(--ink)">Which dish did you love most tonight?</h2>
+        <div style="font-size: 14px; color: var(--muted)">{{chooseLine}}</div>
+        <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{opts}}" as="o" hint-placeholder-count="6">
+            <button onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="position: relative; overflow: hidden; height: 52px; border-radius: 12px; border: 1.5px solid {{o.border}}; background: var(--card); color: var(--ink); text-align: left; padding: 0; cursor: pointer; font: 500 15px Jost, sans-serif">
+              <span aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: {{o.barW}}; background: {{o.barBg}}"></span>
+              <span style="position: relative; height: 100%; display: flex; align-items: center; gap: 12px; padding: 0 14px">
+                <span aria-hidden="true" style="width: 20px; height: 20px; flex: none; border: 2px solid var(--gold); border-radius: {{o.shape}}; background: {{o.fill}}"></span>
+                <span style="flex: 1">{{o.t}}</span>
+                <sc-if value="{{o.showPct}}" hint-placeholder-val="{{false}}"><span style="font-family: Cinzel, serif; font-weight: 700; color: var(--gold2)">{{o.pct}}</span></sc-if>
+              </span>
+            </button>
+          </sc-for>
+        </div>
+        <sc-if value="{{canSubmit}}" hint-placeholder-val="{{true}}">
+          <button class="gb" onClick="{{submit}}" aria-disabled="{{noPick}}" style="margin-top: 14px; opacity: {{submitOp}}">Submit my vote</button>
+        </sc-if>
+        <sc-if value="{{submitted}}" hint-placeholder-val="{{false}}">
+          <div style="margin-top: 14px; padding: 14px; border-radius: 12px; border: 1px solid var(--gold); background: rgba(233,185,73,.1); text-align: center">
+            <div style="font-weight: 600; color: var(--gold2)">Vote saved ✓</div>
+            <div style="margin-top: 4px; font-size: 13px; color: var(--muted)">Results show here when the poll ends.</div>
+            <button onClick="{{changeVote}}" style="margin-top: 6px; height: 44px; border: 0; background: none; color: var(--gold2); font: 500 14px Jost, sans-serif; text-decoration: underline; cursor: pointer">Change my vote</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{pollEnded}}" hint-placeholder-val="{{false}}"><p style="margin: 14px 0 0; text-align: center; font-size: 13px; color: var(--muted)">Poll ended · 52 of 58 voted. Gold ring = your pick.</p></sc-if>
+        <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center">
+          <span style="width: 100%; text-align: center; font-family: Cinzel, serif; font-size: 10px; letter-spacing: .2em; color: var(--dim)">DEMO · CONTROL APP DOES THIS</span>
+          <button class="ch" onClick="{{demoEnd}}" style="border: 1px solid rgba(233,185,73,.4); background: none; color: var(--ink)">{{demoEndLabel}}</button>
+          <button class="ch" onClick="{{demoMulti}}" style="border: 1px solid rgba(233,185,73,.4); background: none; color: var(--ink)">{{demoMultiLabel}}</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isVote}}" hint-placeholder-val="{{false}}">
+        <sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}"><div class="drop" role="status" style="margin-bottom: 12px; padding: 12px 14px; border-radius: 12px; background: rgba(98,170,90,.16); border: 1px solid #7CCB6A; font-size: 14px; color: var(--ok)">Dropped! It is in the list. Ask friends to upvote.</div></sc-if>
+        <h2 style="margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 26px; color: var(--ink)">Vote what plays next</h2>
+        <p style="margin: 4px 0 0; font-size: 13px; line-height: 1.4; color: var(--muted)">Most votes plays first. Tap again to take your vote back.</p>
+        <div style="margin-top: 12px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--gold); background: rgba(233,185,73,.1)">
+          <span class="dot" style="width: 8px; height: 8px; border-radius: 50%; background: #E0303C"></span>
+          <span style="flex: 1; min-width: 0; font-size: 14px"><b style="font: 700 10px Cinzel, serif; letter-spacing: .14em; color: var(--gold2)">NOW PLAYING</b><span style="display: block; color: var(--ink)">{{nowItem.typeName}} · {{nowItem.title}}</span></span>
+        </div>
+        <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{queue}}" as="q" hint-placeholder-count="6">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 14px; border-radius: 12px; background: var(--card); border: 1px solid {{q.border}}">
+              <span style="width: 20px; font-family: Cinzel, serif; font-weight: 700; font-size: 14px; color: var(--dim)">{{q.rank}}</span>
+              <span style="flex: 1; min-width: 0"><span style="font: 700 10px Cinzel, serif; letter-spacing: .14em; color: var(--gold)">{{q.typeUp}}</span><span style="display: block; font-size: 15px; line-height: 1.25; color: var(--ink)">{{q.title}}</span><span style="display: block; font-size: 12px; color: var(--dim)">by {{q.by}}</span></span>
+              <button onClick="{{q.toggle}}" aria-pressed="{{q.mine}}" aria-label="Upvote {{q.title}}" style="width: 58px; height: 54px; flex: none; border-radius: 12px; border: 1.5px solid var(--gold); background: {{q.btnBg}}; color: {{q.btnFg}}; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; font: 700 15px Cinzel, serif">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7l7 7"></path></svg>{{q.votes}}
+              </button>
+            </div>
+          </sc-for>
+        </div>
+        <button onClick="{{togglePlayed}}" aria-expanded="{{showPlayed}}" style="margin-top: 14px; width: 100%; height: 44px; border-radius: 10px; border: 1px dashed rgba(233,185,73,.35); background: none; color: var(--muted); font: 500 14px Jost, sans-serif; cursor: pointer">{{playedLabel}}</button>
+        <sc-if value="{{showPlayed}}" hint-placeholder-val="{{false}}">
+          <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 6px">
+            <sc-for list="{{played}}" as="p" hint-placeholder-count="2"><div style="padding: 10px 14px; border-radius: 10px; background: var(--soft); font-size: 14px; color: var(--dim)">{{p.typeName}} · {{p.title}} <span style="float: right">played</span></div></sc-for>
+          </div>
+        </sc-if>
+      </sc-if>
+
+      <sc-if value="{{isDrop}}" hint-placeholder-val="{{false}}">
+        <h2 style="margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 26px; color: var(--ink)">Drop something</h2>
+        <p style="margin: 4px 0 0; font-size: 13px; color: var(--muted)">A song, video, reel or photo for the big screen. Most upvoted plays first.</p>
+        <div style="margin-top: 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{types}}" as="t" hint-placeholder-count="4"><button class="ch" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="padding: 0; border: 1.5px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}">{{t.t}}</button></sc-for>
+        </div>
+        <label style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--muted)">{{nameLabel}}<input class="in" value="{{dropTitle}}" onChange="{{setTitle}}" placeholder="{{namePh}}"></label>
+        <label style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--muted)">{{linkLabel}}<input class="in" value="{{dropLink}}" onChange="{{setLink}}" placeholder="{{linkPh}}"></label>
+        <div style="margin-top: 16px; font-family: Cinzel, serif; font-size: 10px; letter-spacing: .2em; color: var(--dim)">HOW IT SHOWS IN THE LIST</div>
+        <div style="margin-top: 6px; padding: 12px 14px; border-radius: 12px; background: var(--card); border: 1px dashed rgba(233,185,73,.45)"><span style="font: 700 10px Cinzel, serif; letter-spacing: .14em; color: var(--gold)">{{dropTypeUp}}</span><span style="display: block; font-size: 15px; color: var(--ink)">{{previewTitle}}</span><span style="display: block; font-size: 12px; color: var(--dim)">by {{myName}}</span></div>
+        <sc-if value="{{hasDropErr}}" hint-placeholder-val="{{false}}"><p style="margin: 10px 0 0; font-size: 14px; color: var(--err)">Give it a name first.</p></sc-if>
+        <button class="gb" onClick="{{dropIt}}" style="margin-top: 16px">Drop it</button>
+      </sc-if>
+    </main>
+
+    <nav aria-label="Tabs" style="position: absolute; left: 0; right: 0; bottom: 0; height: 78px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid rgba(233,185,73,.3); background: var(--bar)">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+        <button onClick="{{t.go}}" aria-current="{{t.cur}}" style="position: relative; border: 0; background: none; color: {{t.fg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font: 500 12px Jost, sans-serif; cursor: pointer">
+          <span aria-hidden="true" style="position: absolute; top: 0; left: 30%; right: 30%; height: 2px; background: {{t.bar}}"></span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>{{t.name}}
+        </button>
+      </sc-for>
+    </nav>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    const M = (id, type, title, by, votes, status) => ({ id, type, title, by, votes, status });
+    this.state = {
+      light: null, step: 'email', email: '', code: '', err: '', tab: 'react',
+      mine: 0, room: 1284, floats: [], banner: null,
+      pollEnded: false, multi: false, picked: [], submitted: false,
+      media: [
+        M('m1', 'Song', 'Karuppa Kooda Vaa', 'Priya R', 24, 'playing'),
+        M('m2', 'Video', 'Jai Shree speaks about Denkanikottai', 'Arun K', 19, 'queue'),
+        M('m3', 'Reel', 'Comedy about Monday stand-ups', 'Divya S', 15, 'queue'),
+        M('m4', 'Reel', 'My motivation content', 'Sudalai Mani', 12, 'queue'),
+        M('m5', 'Song', 'Vaathi Coming', 'the event team', 9, 'queue'),
+        M('m6', 'Video', '2026 team trip highlights', 'the event team', 7, 'queue'),
+        M('m7', 'Song', 'Rowdy Baby', 'Karthik M', 5, 'queue'),
+        M('p1', 'Song', 'Enjoy Enjaami', 'Meena V', 21, 'played'),
+        M('p2', 'Reel', 'Office Pongal reel', 'the event team', 11, 'played')
+      ],
+      myVotes: ['m3'], showPlayed: false, toast: false,
+      dropType: 'Song', dropTitle: '', dropLink: '', dropErr: false
+    };
+    this.timers = []; this.seq = 0;
+  }
+  get E() { return [['😂', 'Laugh'], ['🔥', 'Fire'], ['😍', 'Love'], ['👏', 'Clap'], ['🎉', 'Party'], ['😮', 'Wow']]; }
+  componentDidMount() {
+    this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.onMq = () => this.sim();
+    if (this.mq.addEventListener) this.mq.addEventListener('change', this.onMq);
+    this.sim();
+  }
+  componentWillUnmount() { clearInterval(this.iv); this.timers.forEach(clearTimeout); if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onMq); }
+  later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
+  sim() {
+    clearInterval(this.iv);
+    if (this.mq && this.mq.matches) return;
+    let n = 0;
+    const lines = { '😂': 'ROOM IS LAUGHING', '🔥': 'ROOM IS ON FIRE', '👏': 'STANDING OVATION', '🎉': 'PARTY MODE' };
+    this.iv = setInterval(() => {
+      n++;
+      const patch = { room: this.state.room + 1 + Math.floor(Math.random() * 3) };
+      if (n % 14 === 0) {
+        const e = Object.keys(lines)[Math.floor(Math.random() * 4)];
+        patch.banner = { e, line: lines[e], n: 8 + Math.floor(Math.random() * 12) };
+        this.later(() => this.setState({ banner: null }), 3000);
+      }
+      this.setState(patch);
+    }, 1000);
+  }
+  tap(e) {
+    const key = ++this.seq; const st = this.state;
+    const patch = { mine: st.mine + 1, room: st.room + 1 };
+    if (st.floats.length < 14) { patch.floats = st.floats.concat([{ key, e, left: 8 + Math.round(Math.random() * 78) }]); this.later(() => this.setState({ floats: this.state.floats.filter((f) => f.key !== key) }), 1350); }
+    this.setState(patch);
+  }
+  renderVals() {
+    const st = this.state;
+    const light = st.light === null || st.light === undefined ? (this.props.theme || 'light') === 'light' : st.light;
+    const opts = [['Classic Pepperoni', 9], ['Chicken Diavola Pizza', 14], ['Classic Margherita', 6], ['Chicken Ravioli', 8], ['Spinach & Ricotta Ravioli', 4], ['Chicken Pad Thai', 11]];
+    const tot = opts.reduce((a, o) => a + o[1], 0); const max = Math.max(...opts.map((o) => o[1]));
+    const deco = (m) => ({ ...m, typeUp: m.type.toUpperCase(), typeName: m.type });
+    const queue = st.media.filter((m) => m.status === 'queue').sort((a, b) => b.votes - a.votes);
+    const nowM = st.media.find((m) => m.status === 'playing');
+    const name = (st.email.split('@')[0] || 'you').replace(/[._]/g, ' ');
+    const I = {
+      react: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M8 14c1 1.6 2.4 2.4 4 2.4s3-.8 4-2.4M9 9.5h.01M15 9.5h.01',
+      poll: 'M5 20V10M12 20V4M19 20v-7', vote: 'M12 19V5M5 12l7-7l7 7', drop: 'M4 4h16v16H4zM12 8v8M8 12h8'
+    };
+    const tabs = [['react', 'React'], ['poll', 'Poll'], ['vote', 'Up vote'], ['drop', 'Drop']];
+    const ph = { Song: ['Song name', 'e.g. Karuppa Kooda Vaa', 'Spotify or YouTube link (optional)'], Video: ['What is the video?', 'e.g. Jai Shree speaks about Denkanikottai', 'YouTube link'], Reel: ['What is the reel about?', 'e.g. Comedy about Monday stand-ups', 'Instagram link'], Photo: ['Photo caption', 'e.g. Our team at the 2026 trip', 'Photo link (Drive or Instagram)'] };
+    const on = (a) => (a ? 'var(--gold)' : 'rgba(233,185,73,.3)');
+    return {
+      themeClass: light ? 'th-light' : 'th-dark', themeLabel: light ? 'Dark theme' : 'Light theme', themeIcon: light ? 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z' : 'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+      toggleTheme: () => this.setState({ light: !light }),
+      isLogin: st.step !== 'app', isEmail: st.step === 'email', isCode: st.step === 'code', isApp: st.step === 'app',
+      email: st.email, code: st.code, hasErr: !!st.err, err: st.err,
+      setEmail: (e) => this.setState({ email: e.target.value, err: '' }),
+      setCode: (e) => this.setState({ code: e.target.value.replace(/\D/g, '').slice(0, 6), err: '' }),
+      sendCode: () => {
+        const v = st.email.trim().toLowerCase() || 'priya.r@hash8.io';
+        if (!/^[^@\s]+@hash8\.io$/.test(v)) return this.setState({ err: 'Please use your @hash8.io email.' });
+        this.setState({ email: v, step: 'code', err: '' });
+      },
+      join: () => (st.code.length === 6 ? this.setState({ step: 'app', err: '' }) : this.setState({ err: 'Enter all 6 digits.' })),
+      backEmail: () => this.setState({ step: 'email', code: '' }), resend: () => this.setState({ err: 'New code sent. Check your mail.' }),
+      tabTitle: { react: 'React', poll: 'Poll', vote: 'Up vote', drop: 'Drop' }[st.tab], initial: name.charAt(0).toUpperCase(),
+      tabs: tabs.map(([k, n]) => ({ name: n, icon: I[k], cur: st.tab === k ? 'page' : 'false', fg: st.tab === k ? 'var(--gold2)' : 'var(--dim)', bar: st.tab === k ? 'var(--gold)' : 'transparent', go: () => this.setState({ tab: k, toast: false }) })),
+      isReact: st.tab === 'react', isPoll: st.tab === 'poll', isVote: st.tab === 'vote', isDrop: st.tab === 'drop',
+      nowItem: nowM ? deco(nowM) : { typeUp: '', typeName: '', title: 'Nothing yet', by: '' },
+      hasBanner: !!st.banner, banner: st.banner || { e: '', line: '', n: 0 },
+      floats: st.floats, mine: st.mine, room: st.room.toLocaleString('en-IN'),
+      emos: this.E.map(([e, n]) => ({ e, name: n, tap: () => this.tap(e) })),
+      pollOpen: !st.pollEnded, pollEnded: st.pollEnded, pollTag: st.pollEnded ? 'POLL RESULT' : 'VOTING OPEN',
+      chooseLine: st.pollEnded ? 'Here is how the room voted' : st.multi ? 'Choose all you like' : 'Choose one',
+      opts: opts.map((o, i) => {
+        const mineP = st.picked.indexOf(i) >= 0; const win = st.pollEnded && o[1] === max;
+        return { t: o[0], on: mineP, shape: st.multi ? '5px' : '50%', fill: mineP ? 'var(--fill)' : 'transparent',
+          border: mineP ? 'var(--gold)' : win ? 'var(--gold2)' : 'rgba(233,185,73,.3)', showPct: st.pollEnded, pct: Math.round((o[1] / tot) * 100) + '%',
+          barW: st.pollEnded ? Math.round((o[1] / max) * 100) + '%' : '0%', barBg: win ? 'rgba(233,185,73,.32)' : 'rgba(233,185,73,.13)',
+          pick: () => { if (st.pollEnded || st.submitted) return; const p = st.multi ? (mineP ? st.picked.filter((x) => x !== i) : st.picked.concat([i])) : [i]; this.setState({ picked: p }); } };
+      }),
+      canSubmit: !st.pollEnded && !st.submitted, submitted: st.submitted && !st.pollEnded,
+      noPick: st.picked.length === 0 ? 'true' : 'false', submitOp: st.picked.length ? '1' : '.45',
+      submit: () => st.picked.length && this.setState({ submitted: true }), changeVote: () => this.setState({ submitted: false }),
+      demoEnd: () => this.setState({ pollEnded: !st.pollEnded }), demoEndLabel: st.pollEnded ? 'Open poll again' : 'End poll',
+      demoMulti: () => this.setState({ multi: !st.multi, picked: [], submitted: false }), demoMultiLabel: st.multi ? 'Make it: one option' : 'Make it: many options',
+      hasToast: st.toast,
+      queue: queue.map((m, i) => { const mine = st.myVotes.indexOf(m.id) >= 0; return { ...deco(m), rank: i + 1, mine, border: mine ? 'rgba(233,185,73,.7)' : 'rgba(233,185,73,.18)', btnBg: mine ? 'var(--fill)' : 'transparent', btnFg: mine ? '#1A0E05' : 'var(--gold2)',
+        toggle: () => this.setState({ myVotes: mine ? st.myVotes.filter((x) => x !== m.id) : st.myVotes.concat([m.id]), media: st.media.map((x) => (x.id === m.id ? { ...x, votes: x.votes + (mine ? -1 : 1) } : x)) }) }; }),
+      played: st.media.filter((m) => m.status === 'played').map(deco),
+      showPlayed: st.showPlayed, togglePlayed: () => this.setState({ showPlayed: !st.showPlayed }),
+      playedLabel: (st.showPlayed ? 'Hide played' : 'Show played') + ' · ' + st.media.filter((m) => m.status === 'played').length,
+      types: ['Song', 'Video', 'Reel', 'Photo'].map((t) => ({ t, on: st.dropType === t, border: on(st.dropType === t), bg: st.dropType === t ? 'rgba(233,185,73,.16)' : 'transparent', fg: st.dropType === t ? 'var(--gold2)' : 'var(--ink)', pick: () => this.setState({ dropType: t }) })),
+      nameLabel: ph[st.dropType][0], namePh: ph[st.dropType][1], linkLabel: 'Link', linkPh: ph[st.dropType][2],
+      dropTitle: st.dropTitle, dropLink: st.dropLink, dropTypeUp: st.dropType.toUpperCase(), previewTitle: st.dropTitle.trim() || ph[st.dropType][1].replace('e.g. ', ''),
+      myName: name, hasDropErr: st.dropErr,
+      setTitle: (e) => this.setState({ dropTitle: e.target.value, dropErr: false }), setLink: (e) => this.setState({ dropLink: e.target.value }),
+      dropIt: () => {
+        const t = st.dropTitle.trim(); if (!t) return this.setState({ dropErr: true });
+        const id = 'u' + Date.now();
+        this.setState({ media: st.media.concat([{ id, type: st.dropType, title: t, by: name, votes: 1, status: 'queue' }]), myVotes: st.myVotes.concat([id]), dropTitle: '', dropLink: '', tab: 'vote', toast: true });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

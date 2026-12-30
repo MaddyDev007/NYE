@@ -1,0 +1,43 @@
+/* Eve Night theme: gold, black and velvet red. Light is the default; add .th-dark on <body> for dark. */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@1,600;1,700&display=swap');
+
+.th-light {
+  --ink: #2A140C; --gold: #9A6712; --gold2: #7E520C; --muted: #6B5236; --dim: #7A6248;
+  --card: #FFFFFF; --soft: rgba(110, 70, 20, .06); --field: #FFFFFF; --bar: #FFFBF4; --head: rgba(255, 251, 244, .9);
+  --fill: #E9B949; --err: #A3121E; --ok: #2F6B22; --line: rgba(233, 185, 73, .35); --line2: rgba(233, 185, 73, .18);
+  --goldtext: linear-gradient(180deg, #C8901F 0%, #9A6712 55%, #6E4708 100%);
+  --scrim: radial-gradient(circle at 50% 50%, rgba(251, 245, 234, .3), rgba(251, 245, 234, .88) 60%);
+  --scrim2: rgba(251, 245, 234, .9);
+  --root: radial-gradient(ellipse at 50% 30%, #FFFDF8 0%, #FAF1E1 50%, #F1E0C4 100%);
+  --velvet: radial-gradient(circle at 0% 100%, rgba(122, 15, 23, .2), transparent 26%), radial-gradient(circle at 100% 0%, rgba(122, 15, 23, .14), transparent 22%);
+}
+.th-dark {
+  --ink: #FFF3DC; --gold: #E9B949; --gold2: #F8DA8B; --muted: #CDB98F; --dim: #A8946C;
+  --card: rgba(21, 12, 9, .9); --soft: rgba(255, 243, 220, .05); --field: #0F0806; --bar: #0D0705; --head: rgba(10, 6, 5, .7);
+  --fill: #E9B949; --err: #FF9A8F; --ok: #B9E3A8; --line: rgba(233, 185, 73, .35); --line2: rgba(233, 185, 73, .18);
+  --goldtext: linear-gradient(180deg, #FFE9A8 0%, #EDBE52 55%, #B9832A 100%);
+  --scrim: radial-gradient(circle at 50% 50%, rgba(10, 6, 5, .2), rgba(10, 6, 5, .75) 60%);
+  --scrim2: rgba(7, 4, 3, .85);
+  --root: radial-gradient(ellipse at 50% 30%, #2A160C 0%, #120906 46%, #070403 100%);
+  --velvet: radial-gradient(circle at 0% 100%, rgba(122, 15, 23, .6), transparent 26%), radial-gradient(circle at 100% 0%, rgba(122, 15, 23, .5), transparent 22%);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: Jost, 'Segoe UI', sans-serif; color: var(--ink); background: var(--root); background-attachment: fixed; min-height: 100vh; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+.serif { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 700; }
+.caps { font-family: Cinzel, Georgia, serif; letter-spacing: .2em; text-transform: uppercase; }
+.goldtext { background: var(--goldtext); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #E0303C; animation: livedot 1.4s ease-in-out infinite; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 5px; border: 1px solid var(--line); font: 700 11px Cinzel, serif; letter-spacing: .12em; color: var(--gold2); }
+.hidden { display: none !important; }
+.muted { color: var(--muted); }
+.dim { color: var(--dim); }
+.err { color: var(--err); }
+@keyframes livedot { 0%, 100% { opacity: 1 } 50% { opacity: .25 } }
+@keyframes fadein { from { opacity: 0; transform: translateY(-8px) } to { opacity: 1; transform: none } }
+.fadein { animation: fadein .3s ease-out; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; } }
