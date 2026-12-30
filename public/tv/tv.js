@@ -1,5 +1,5 @@
-import { esc, $, fmtNum, reducedMotion, serverClock, cdParts, pad2 } from '/shared/util.js';
-import { fireworks } from '/shared/fireworks.js';
+import { esc, $, fmtNum, reducedMotion, serverClock, cdParts, pad2 } from '/shared/util.js?v=2';
+import { fireworks } from '/shared/fireworks.js?v=2';
 
 const stage = $('#stage');
 let S = null;            // latest state from the laptop

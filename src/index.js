@@ -23,11 +23,14 @@ app.disable('x-powered-by');
 app.set('trust proxy', /^\d+$/.test(cfg.TRUST_PROXY) ? Number(cfg.TRUST_PROXY) : cfg.TRUST_PROXY);
 app.use(express.json({ limit: '20kb' }));
 app.use((req, res, next) => { res.setHeader('X-Content-Type-Options', 'nosniff'); res.setHeader('Referrer-Policy', 'no-referrer'); next(); });
-app.use('/shared', express.static(path.join(PUB, 'shared'), { maxAge: '1h' }));
-app.use('/assets/tv', express.static(path.join(PUB, 'tv')));
-app.use('/assets/control', express.static(path.join(PUB, 'control')));
-app.use('/assets/phone', express.static(path.join(PUB, 'phone')));
-app.get('/', (req, res) => res.sendFile(path.join(PUB, 'phone', 'index.html')));
+// Browsers must check for a newer file every time (cheap with ETag), so a new deploy shows at once.
+const fresh = { setHeaders: (res) => res.setHeader('Cache-Control', 'no-cache') };
+app.use('/shared', express.static(path.join(PUB, 'shared'), fresh));
+app.use('/assets/tv', express.static(path.join(PUB, 'tv'), fresh));
+app.use('/assets/control', express.static(path.join(PUB, 'control'), fresh));
+app.use('/assets/phone', express.static(path.join(PUB, 'phone'), fresh));
+const page = (file) => (req, res) => { res.setHeader('Cache-Control', 'no-cache'); res.sendFile(path.join(PUB, file)); };
+app.get('/', page('phone/index.html'));
 app.get('/join', async (req, res) => {
   const url = joinUrl(req);
   const svg = await QR.toString(url, { type: 'svg', margin: 1, color: { dark: '#2A1B0F', light: '#FFFFFF' } });
@@ -40,8 +43,8 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial
 </style></head><body><main><div class="k">HASH8 · NEW YEAR'S EVE</div><h1>Join Eve Night</h1><div class="qr" role="img" aria-label="QR code for ${esc(url)}">${svg}</div>
 <div class="u">${esc(url)}</div><div class="s">Scan with your phone camera · use your @${esc(cfg.ALLOWED_DOMAIN)} email${cfg.PUBLIC_URL ? '' : ' · be on the same Wi-Fi'}</div></main></body></html>`);
 });
-app.get('/tv', (req, res) => res.sendFile(path.join(PUB, 'tv', 'index.html')));
-app.get('/control', (req, res) => res.sendFile(path.join(PUB, 'control', 'index.html')));
+app.get('/tv', page('tv/index.html'));
+app.get('/control', page('control/index.html'));
 app.get('/favicon.ico', (req, res) => res.status(204).end());
 app.get('/health', (req, res) => res.json({ ok: true }));
 

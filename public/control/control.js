@@ -1,4 +1,4 @@
-import { esc, $, fmtNum, initTheme, ICON, svg, serverClock, cdParts, pad2 } from '/shared/util.js';
+import { esc, $, fmtNum, initTheme, ICON, svg, serverClock, cdParts, pad2 } from '/shared/util.js?v=2';
 
 const theme = initTheme('eve-control-theme');
 let socket = null, S = null, now = () => Date.now();

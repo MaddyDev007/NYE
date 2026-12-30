@@ -1,5 +1,5 @@
-import { esc, $, fmtNum, reducedMotion, initTheme, ICON, svg, connBanner, serverClock, cdParts, pad2 } from '/shared/util.js';
-import { fireworks } from '/shared/fireworks.js';
+import { esc, $, fmtNum, reducedMotion, initTheme, ICON, svg, connBanner, serverClock, cdParts, pad2 } from '/shared/util.js?v=2';
+import { fireworks } from '/shared/fireworks.js?v=2';
 
 const theme = initTheme('eve-theme');
 const NAMES = { '😂': 'Laugh', '🔥': 'Fire', '😍': 'Love', '👏': 'Clap', '🎉': 'Party', '😮': 'Wow' };
