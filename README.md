@@ -98,6 +98,7 @@ npm start          # start the server
 npm run dev        # restart on file changes
 npm run reset      # clear event data (polls, media, sessions, logins)
 npm run check      # syntax check of the server files
+npm run deploy     # push to GitHub and start a Render deploy (needs RENDER_DEPLOY_HOOK in .env)
 ```
 
 ## Documents
