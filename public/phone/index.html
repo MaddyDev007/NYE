@@ -41,6 +41,7 @@
   </header>
   <main id="main" class="main">
     <div id="t-react" class="tab">
+      <section id="cdCard" class="cdcard hidden" aria-live="off"></section>
       <section class="nowcard">
         <div class="caps nk"><span class="dot"></span>LIVE ON THE MAIN SCREEN</div>
         <div class="nrow"><span id="nType" class="tag">LIVE</span><span id="nTitle" class="serif ntitle"></span></div>
@@ -89,6 +90,17 @@
     <button data-tab="drop"><i data-icon="drop"></i>Drop</button>
   </nav>
 </section>
+<div id="hnyOv" class="hnyov th-dark hidden" role="dialog" aria-modal="true" aria-label="Happy New Year">
+  <canvas id="pfw" class="pfw" aria-hidden="true"></canvas>
+  <div id="ovCount" class="ovcount"><div class="caps ovk">COUNTDOWN TO <span class="ovYear"></span></div><div id="ovNum" class="ovnum"></div></div>
+  <div id="ovHappy" class="ovhappy hidden">
+    <div class="caps ovk">HASH8 WISHES YOU A</div>
+    <h1 class="serif goldtext ovt">Happy New Year</h1>
+    <div class="ovy ovYear"></div>
+    <button id="ovSend" class="gb ovsend" type="button">Send 🎉 to the TV</button>
+  </div>
+  <button id="ovClose" class="ovclose" type="button">Close</button>
+</div>
 <script src="/socket.io/socket.io.min.js"></script>
 <script type="module" src="/assets/phone/phone.js"></script>
 </body>

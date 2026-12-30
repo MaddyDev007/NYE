@@ -28,6 +28,7 @@ function defaults() {
     media: [], poll: null, pastPolls: [],
     session: freshSession(), history: [],
     rules: { people: 3, secs: 2, cool: 10 }, autoEnd: true,
+    countdown: { auto: true, autoDone: false, testTo: null },
     agenda: [
       ['7:00 PM', 'Welcome & ice-breakers', 'Find your team table'], ['7:40 PM', 'Team awards', 'Best moments of 2026'],
       ['8:00 PM', 'Eve Dinner', 'Main course & dessert'], ['9:00 PM', 'Song & reel requests', 'Top-voted drops play first'],
@@ -237,11 +238,33 @@ class EventStore {
 
   // ---------- TV and settings ----------
   setTv(body) {
-    if (['react', 'poll', 'agenda', 'focus'].includes(body.view)) this.s.tv.view = body.view;
+    if (['react', 'poll', 'agenda', 'focus', 'countdown'].includes(body.view)) this.s.tv.view = body.view;
     if (body.focusId && this.s.agenda.some((a) => a.id === body.focusId)) { this.s.tv.focusId = body.focusId; this.s.tv.view = 'focus'; }
     if (body.theme === 'light' || body.theme === 'dark') this.s.tv.theme = body.theme;
     this.changed();
   }
+  // ---------- New Year countdown ----------
+  countdownTarget() { return this.s.countdown.testTo || cfg.COUNTDOWN_TO; }
+  setCountdown(body) {
+    const c = this.s.countdown;
+    if (typeof body.auto === 'boolean') { c.auto = body.auto; if (body.auto && Date.now() < cfg.COUNTDOWN_TO - 60000) c.autoDone = false; }
+    if (body.rehearse) { // a short practice run on the TV only; phones keep the real time
+      const secs = Math.max(5, Math.min(120, Number(body.rehearse) || 20));
+      c.testTo = Date.now() + secs * 1000; this.s.tv.view = 'countdown';
+    }
+    if (body.real) c.testTo = null;
+    this.changed();
+  }
+  // Called every second: switch the TV to the countdown 1 minute before midnight, once.
+  countdownTick() {
+    const c = this.s.countdown; const now = Date.now();
+    if (c.testTo && now > c.testTo + 5 * 60000) { c.testTo = null; this.changed(); }
+    if (!c.auto || c.autoDone) return;
+    if (now >= cfg.COUNTDOWN_TO - 60000 && now < cfg.COUNTDOWN_TO + 10 * 60000) {
+      c.autoDone = true; c.testTo = null; this.s.tv.view = 'countdown'; this.changed();
+    }
+  }
+
   setRules(body) {
     const r = this.s.rules;
     if (body.people) r.people = Math.max(2, Math.min(10, Number(body.people) || r.people));
@@ -269,7 +292,11 @@ class EventStore {
       agenda, focus,
       poll: p ? { id: p.id, q: p.q, multi: p.multi, opts: p.opts, status: p.status, voters: Object.keys(p.votes).length, counts: showCounts ? counts : null, mine: email ? p.votes[email] || null : null } : null,
       session: { what: ses.what, counts: ses.counts, people: ses.people.length, total: total(ses.counts), startedAt: ses.startedAt },
-      burst: this.burst, wrap: this.wrap, rules: s.rules
+      burst: this.burst, wrap: this.wrap, rules: s.rules,
+      countdown: {
+        to: role === 'phone' ? cfg.COUNTDOWN_TO : this.countdownTarget(), real: cfg.COUNTDOWN_TO,
+        year: cfg.COUNTDOWN_YEAR, rehearsal: role !== 'phone' && !!s.countdown.testTo, auto: s.countdown.auto
+      }
     };
     if (role === 'tv') return base;
     const q = this.queue();

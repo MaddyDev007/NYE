@@ -23,8 +23,8 @@ The header always shows: TV connected, people online, what is on TV now, and the
 
 | # | Screen | What it is for |
 |---|---|---|
-| C1 | TV screen | Pick what the TV shows, and see now playing, reactions and poll at a glance |
-| C2 | TV screen · one agenda item | Pick which agenda item the TV shows big |
+| C1 | Home | Now playing, reactions, poll, agenda, New Year countdown and TV look at a glance |
+| C2 | One agenda item on TV | Pick which agenda item the TV shows big |
 | C3 | Polls · create | Write a new poll |
 | C4 | Polls · live votes | Watch votes come in while the poll is open |
 | C5 | Polls · ended | The result is on the TV and phones |
@@ -34,21 +34,28 @@ The header always shows: TV connected, people online, what is on TV now, and the
 | C9 | Reactions · after End session | Totals of the session that just ended |
 | C10 | Agenda | Run the agenda |
 
-### C1 · TV screen
+### Live bar (on every tab)
 
-![C1 TV screen](screens/light/ctl-tv.jpg)
+The bar at the top stays on screen on every tab:
 
-- Four big buttons: **Reactions**, **Poll**, **Agenda list**, **Agenda · one item**. The one on TV is marked **ON TV**. One tap switches the TV.
-- **TV look:** Light or Dark for the TV.
-- **Now on the main screen:** what is playing, with **Mark as played**. When nothing is playing: **Play top voted**.
+- **TV live:** a small live copy of the TV, so the operator sees exactly what the room sees.
+- **Show on TV:** five buttons: **1 Reactions · 2 Poll · 3 Agenda · 4 One item · 5 Countdown**. The keyboard keys **1 to 5** do the same.
+- One status line: what is playing, what is next, reactions and people, and poll votes.
+- Big buttons: **▶ Play next** (the top voted item), **End session**, and **End poll** while a poll is open.
+- Every action shows a short message at the bottom, for example "TV: Poll".
+
+### C1 · Home
+
+- **Now playing:** title, who dropped it, upvotes and link. **▶ Play next** and **Mark as played**.
 - **Reaction session:** reactions, people and running time, with **End session**.
-- **Poll:** the current poll and its status.
+- **Poll:** the question and votes, with **End poll & show result** and **Show on TV**.
+- **Agenda:** on now and up next. **Move to next item**, **Show next on TV**, **Show list on TV**.
+- **New Year countdown:** time left to midnight, a switch for "TV switches by itself 1 minute before midnight" (on by default), **Show countdown on TV** and **Rehearse on TV (20 sec)** / **Stop rehearsal**.
+- **TV look:** Light or Dark. The countdown is always dark.
 
-### C2 · TV screen · one agenda item
+### C2 · One agenda item on TV
 
-![C2 One agenda item](screens/light/ctl-tv-focus.jpg)
-
-When **Agenda · one item** is on TV, a row of agenda items appears. Tap one to show it big on the TV.
+Use **Show on TV** on any agenda row (Agenda tab), or **Show next on TV** on Home. Key **4** shows the item chosen last.
 
 ### C3 · Polls · create
 

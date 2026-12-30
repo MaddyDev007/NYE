@@ -41,7 +41,17 @@ function controlKey() {
 }
 
 const env = process.env;
+
+// New Year countdown target. Default: midnight in India (IST) going into 2027.
+function countdownTo() {
+  const t = Date.parse(env.COUNTDOWN_TO || '2027-01-01T00:00:00+05:30');
+  return Number.isFinite(t) ? t : Date.parse('2027-01-01T00:00:00+05:30');
+}
+const COUNTDOWN_TO = countdownTo();
+
 module.exports = {
+  COUNTDOWN_TO,
+  COUNTDOWN_YEAR: new Date(COUNTDOWN_TO + 12 * 3600e3).getUTCFullYear(),
   ROOT,
   DATA,
   PORT: Number(env.PORT || 3000),

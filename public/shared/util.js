@@ -39,3 +39,22 @@ export function connBanner(socket) {
   socket.on('disconnect', () => el.classList.remove('hidden'));
   socket.on('connect', () => el.classList.add('hidden'));
 }
+
+// Server clock: ask the server for its time, so every screen hits zero at the same moment.
+export function serverClock(socket) {
+  let offset = 0;
+  const sync = () => {
+    const t0 = Date.now();
+    socket.timeout(4000).emit('time', (err, st) => { if (!err && typeof st === 'number') offset = st - (t0 + Date.now()) / 2; });
+  };
+  socket.on('connect', sync);
+  setInterval(sync, 60000);
+  return () => Date.now() + offset;
+}
+
+// Countdown pieces from milliseconds left.
+export function cdParts(ms) {
+  const secs = Math.max(0, Math.ceil(ms / 1000));
+  return { secs, h: Math.floor(secs / 3600), m: Math.floor(secs / 60) % 60, s: secs % 60 };
+}
+export const pad2 = (n) => String(n).padStart(2, '0');

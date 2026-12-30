@@ -11,8 +11,8 @@
 
 <section id="keyGate" class="gate hidden">
   <form id="fKey" class="gatecard">
-    <div class="caps gk">HASH8 · EVE NIGHT</div>
-    <h1 class="serif">Control</h1>
+    <div class="eyebrow">hash8 · Eve Night</div>
+    <h1>Control</h1>
     <label>Control key<input id="keyIn" class="in" autocomplete="current-password" type="password" placeholder="Shown when the server starts"></label>
     <p id="keyErr" class="err msg" role="alert"></p>
     <button class="b g" type="submit">Open Control</button>
@@ -21,75 +21,93 @@
 
 <div id="appRoot" class="hidden">
 <header class="top">
-  <div class="brandrow"><span class="caps hk">HASH8</span><span class="serif htitle">Eve Night · Control</span></div>
+  <div class="brand"><span class="logo">Eve Night</span><span class="brandsub">Control</span></div>
   <div class="chips">
     <span id="connChip" class="chip ok"><span class="gdot"></span>TV connected</span>
     <span id="onlineChip" class="chip"></span>
-    <span id="onTvChip" class="chip gold"></span>
-    <button id="codesBtn" class="b hidden" aria-expanded="false"></button>
-    <button id="themeBtn" class="b pillb"></button>
+    <button id="codesBtn" class="b sm hidden" aria-expanded="false"></button>
+    <button id="themeBtn" class="b sm"></button>
   </div>
 </header>
 <section id="codes" class="codes hidden" aria-label="Login codes"></section>
 
+<!-- Always visible: what the TV shows, and the actions used most -->
+<section class="livebar" aria-label="TV controls">
+  <div class="pv">
+    <iframe id="tvPreview" title="Live copy of the TV" tabindex="-1" aria-hidden="true"></iframe>
+    <span class="pvtag"><span class="dot"></span>TV live</span>
+  </div>
+  <div class="lbmid">
+    <div class="lbhead"><span class="lbl2">Show on TV</span><span class="hint">Keys 1 to 5</span></div>
+    <div id="tvSwitch" class="seg" role="group" aria-label="What the TV shows"></div>
+    <div id="lbStatus" class="lbstatus"></div>
+  </div>
+  <div class="lbacts">
+    <button class="b g big" data-act="playNext" id="playNextBtn">▶ Play next</button>
+    <button class="b big" data-act="endSession">End session</button>
+    <button class="b big hidden" data-act="endPoll" id="lbEndPoll">End poll</button>
+  </div>
+</section>
+
 <div class="body">
   <nav id="nav" class="nav" aria-label="Sections">
-    <button data-tab="tv"><i data-icon="tv"></i><span>TV screen</span></button>
+    <button data-tab="home"><i data-icon="tv"></i><span>Home</span></button>
     <button data-tab="polls"><i data-icon="poll"></i><span>Polls</span><em id="pollBadge" class="badge hidden">LIVE</em></button>
     <button data-tab="media"><i data-icon="media"></i><span>Media</span><em id="mediaBadge" class="badge hidden"></em></button>
     <button data-tab="react"><i data-icon="react"></i><span>Reactions</span></button>
     <button data-tab="agenda"><i data-icon="agenda"></i><span>Agenda</span></button>
-    <div class="navnote" id="navNote">This laptop runs the backend. Keep it on charge and awake. TV: <b>/tv</b> · Phones: <b>/</b></div>
+    <div class="navnote" id="navNote">This laptop runs the backend. Keep it on charge and awake. TV: <b>/tv</b> · Phones: <b>/</b> · Join QR: <b>/join</b></div>
   </nav>
 
   <main class="main">
-    <!-- TV screen -->
-    <section id="t-tv" class="tab">
-      <h1 class="serif h1">What the TV shows</h1>
-      <p class="muted lead">Tap one. The side TV switches at once.</p>
-      <div id="tvOpts" class="tvopts"></div>
-      <div class="rowwrap" style="margin-top:14px"><span class="muted sm">TV look:</span><button class="b" data-tvtheme="light">Light</button><button class="b" data-tvtheme="dark">Dark</button></div>
-      <div id="focusRow" class="rowwrap hidden" style="margin-top:12px"></div>
-      <div class="grid3">
-        <section class="card"><div class="caps ck">NOW ON THE MAIN SCREEN</div><div id="tvNow"></div></section>
-        <section class="card"><div class="caps ck">REACTION SESSION</div><div id="tvSession"></div>
-          <div class="rowwrap" style="margin-top:14px"><button class="b g" data-act="endSession">End session</button><button class="b" data-go="react">Details</button></div></section>
-        <section class="card"><div class="caps ck">POLL</div><div id="tvPoll"></div><div style="margin-top:14px"><button class="b" data-go="polls">Open polls</button></div></section>
+    <!-- Home -->
+    <section id="t-home" class="tab">
+      <h1 class="h1">Home</h1>
+      <div class="grid2">
+        <section class="card"><h2 class="ck">Now playing</h2><div id="homeNow"></div></section>
+        <section class="card"><h2 class="ck">Reaction session</h2><div id="homeSession"></div>
+          <div class="rowwrap mt"><button class="b g" data-act="endSession">End session</button><button class="b" data-go="react">Details</button></div></section>
+        <section class="card"><h2 class="ck">Poll</h2><div id="homePoll"></div></section>
+        <section class="card"><h2 class="ck">Agenda</h2><div id="homeAgenda"></div></section>
+        <section class="card cdcard"><h2 class="ck">New Year countdown</h2><div id="homeCd"></div></section>
+        <section class="card"><h2 class="ck">TV look</h2>
+          <div class="seg seg2 mt" role="group" aria-label="TV look"><button class="sb" data-tvtheme="light">Light</button><button class="sb" data-tvtheme="dark">Dark</button></div>
+          <p class="note">The countdown and Happy New Year screen are always dark, so the fireworks glow.</p></section>
       </div>
     </section>
 
     <!-- Polls -->
     <section id="t-polls" class="tab hidden">
-      <h1 class="serif h1">Polls</h1>
+      <h1 class="h1">Polls</h1>
       <div id="pollLive"></div>
       <section id="pollForm" class="card form">
-        <div class="caps ck">NEW POLL</div>
-        <div class="rowwrap"><span class="muted sm">Quick start:</span><button class="b" data-tpl="food">Food</button><button class="b" data-tpl="perf">Best performance</button><button class="b" data-tpl="blank">Blank</button></div>
+        <h2 class="ck">New poll</h2>
+        <div class="rowwrap"><span class="muted sm">Quick start:</span><button class="b sm" data-tpl="food">Food</button><button class="b sm" data-tpl="perf">Best performance</button><button class="b sm" data-tpl="blank">Blank</button></div>
         <label class="lbl">Question<input id="pq" class="in" maxlength="140" placeholder="e.g. Which dish did you love most?"></label>
         <div class="lbl">People can choose
-          <div class="rowwrap"><button class="b" data-multi="0" aria-pressed="true">Only one option</button><button class="b" data-multi="1" aria-pressed="false">Many options</button></div></div>
-        <div class="lbl">Options (2 to 6)<div id="pOpts" class="popts"></div><div><button class="b" id="addOpt">+ Add option</button></div></div>
-        <p class="dim sm" style="margin:0">Results stay hidden on the TV and phones until you end the poll. You see votes live here.</p>
+          <div class="seg seg2" role="group"><button class="sb" data-multi="0" aria-pressed="true">Only one option</button><button class="sb" data-multi="1" aria-pressed="false">Many options</button></div></div>
+        <div class="lbl">Options (2 to 6)<div id="pOpts" class="popts"></div><div><button class="b sm" id="addOpt">+ Add option</button></div></div>
+        <p class="note">Results stay hidden on the TV and phones until you end the poll. You see votes live here.</p>
         <p id="pollErr" class="err msg" role="alert"></p>
         <div><button class="b g" id="startPoll">Start poll &amp; show on TV</button></div>
       </section>
-      <h2 class="caps h2s">EARLIER POLLS</h2>
+      <h2 class="h2s">Earlier polls</h2>
       <div id="pastPolls" class="list"></div>
     </section>
 
     <!-- Media -->
     <section id="t-media" class="tab hidden">
-      <h1 class="serif h1">Media</h1>
+      <h1 class="h1">Media</h1>
       <div id="mediaNow"></div>
       <div class="toolbar">
-        <div class="rowwrap"><button class="b" data-mview="queue"></button><button class="b" data-mview="played"></button></div>
-        <div class="rowwrap"><button class="b" data-src="all">All</button><button class="b" data-src="people">From people</button><button class="b" data-src="library">Our library</button></div>
+        <div class="seg" role="group" aria-label="List"><button class="sb" data-mview="queue"></button><button class="sb" data-mview="played"></button></div>
+        <div class="seg" role="group" aria-label="Source"><button class="sb" data-src="all">All</button><button class="sb" data-src="people">From people</button><button class="sb" data-src="library">Our library</button></div>
       </div>
       <div class="tablebox"><table class="t"><thead id="mHead"></thead><tbody id="mBody"></tbody></table></div>
       <p id="mEmpty" class="muted hidden">Nothing here yet.</p>
       <section class="card dashed">
-        <div class="caps ck">ADD FROM OUR LIBRARY</div>
-        <div class="rowwrap" style="margin-top:10px">
+        <h2 class="ck">Add from our library</h2>
+        <div class="rowwrap mt">
           <select id="libType" class="in" aria-label="Type" style="width:120px"><option>Video</option><option>Song</option><option>Reel</option><option>Photo</option></select>
           <input id="libTitle" class="in grow" maxlength="90" placeholder="Title, e.g. 2026 team trip highlights" aria-label="Title">
           <input id="libLink" class="in grow" maxlength="500" placeholder="Link (optional)" aria-label="Link">
@@ -100,38 +118,38 @@
 
     <!-- Reactions -->
     <section id="t-react" class="tab hidden">
-      <h1 class="serif h1">Reactions</h1>
+      <h1 class="h1">Reactions</h1>
       <p class="muted lead">Counting for: <b id="rWhat" class="ink"></b></p>
       <div id="ended"></div>
       <div id="rStats" class="stats4"></div>
       <div class="grid2">
-        <section class="card"><div class="caps ck">BY EMOJI</div><div id="rEmo" class="emobars"></div></section>
-        <section class="card"><div class="caps ck">BIG BURSTS SHOWN ON TV</div><div id="rBursts" class="list sm"></div>
-          <div style="margin-top:16px"><button class="b g" data-act="endSession">End session</button></div>
-          <p class="dim sm">Press End session when this person, song or video is over. The TV shows the totals for 7 seconds, then counts start fresh. Totals are saved below.</p></section>
+        <section class="card"><h2 class="ck">By emoji</h2><div id="rEmo" class="emobars"></div></section>
+        <section class="card"><h2 class="ck">Big bursts shown on TV</h2><div id="rBursts" class="list sm"></div>
+          <div class="mt"><button class="b g" data-act="endSession">End session</button></div>
+          <p class="note">Press End session when this person, song or video is over. The TV shows the totals for 7 seconds, then counts start fresh. Totals are saved below.</p></section>
       </div>
       <section class="card">
-        <div class="caps ck">BIG BURST RULE</div>
-        <div class="rowwrap rule" style="margin-top:12px">Same emoji from
-          <button class="b" data-rule="people" data-d="-1" aria-label="Fewer people">−</button><b id="ruPeople" class="num"></b><button class="b" data-rule="people" data-d="1" aria-label="More people">+</button>
+        <h2 class="ck">Big burst rule</h2>
+        <div class="rowwrap rule mt">Same emoji from
+          <button class="b sm" data-rule="people" data-d="-1" aria-label="Fewer people">−</button><b id="ruPeople" class="num"></b><button class="b sm" data-rule="people" data-d="1" aria-label="More people">+</button>
           people within
-          <button class="b" data-rule="secs" data-d="-1" aria-label="Fewer seconds">−</button><b id="ruSecs" class="num"></b><button class="b" data-rule="secs" data-d="1" aria-label="More seconds">+</button>
+          <button class="b sm" data-rule="secs" data-d="-1" aria-label="Fewer seconds">−</button><b id="ruSecs" class="num"></b><button class="b sm" data-rule="secs" data-d="1" aria-label="More seconds">+</button>
           sec → big on TV. Same emoji again after
-          <button class="b" data-rule="cool" data-d="-5" aria-label="Shorter wait">−</button><b id="ruCool" class="num"></b><button class="b" data-rule="cool" data-d="5" aria-label="Longer wait">+</button> sec.
+          <button class="b sm" data-rule="cool" data-d="-5" aria-label="Shorter wait">−</button><b id="ruCool" class="num"></b><button class="b sm" data-rule="cool" data-d="5" aria-label="Longer wait">+</button> sec.
         </div>
         <label class="check"><input id="autoEnd" type="checkbox">End the session by itself when I press Play on the next media</label>
       </section>
-      <h2 class="caps h2s">ENDED SESSIONS</h2>
+      <h2 class="h2s">Ended sessions</h2>
       <div class="tablebox"><table class="t"><thead><tr><th scope="col" style="width:34%">What played</th><th scope="col" style="width:12%">Time</th><th scope="col" style="width:14%">Reactions</th><th scope="col" style="width:12%">People</th><th scope="col" style="width:14%">Top</th><th scope="col" style="width:14%">Biggest burst</th></tr></thead><tbody id="hBody"></tbody></table></div>
     </section>
 
     <!-- Agenda -->
     <section id="t-agenda" class="tab hidden">
-      <div class="rowwrap between"><h1 class="serif h1" style="margin:0">Agenda</h1><button class="b g" id="agToTv">Show full list on TV</button></div>
-      <div id="agList" class="list" style="margin-top:18px"></div>
+      <div class="rowwrap between"><h1 class="h1" style="margin:0">Agenda</h1><button class="b g" id="agToTv">Show full list on TV</button></div>
+      <div id="agList" class="list mt"></div>
       <section class="card dashed">
-        <div class="caps ck">ADD AN ITEM</div>
-        <div class="rowwrap" style="margin-top:10px">
+        <h2 class="ck">Add an item</h2>
+        <div class="rowwrap mt">
           <input id="agTime" class="in" style="width:120px" maxlength="12" placeholder="11:45 PM" aria-label="Time">
           <input id="agTitle" class="in grow" maxlength="80" placeholder="e.g. Lucky draw" aria-label="Item">
           <input id="agNote" class="in grow" maxlength="80" placeholder="Short note (optional)" aria-label="Note">
@@ -142,6 +160,7 @@
   </main>
 </div>
 </div>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 <script src="/socket.io/socket.io.min.js"></script>
 <script type="module" src="/assets/control/control.js"></script>
 </body>

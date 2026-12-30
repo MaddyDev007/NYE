@@ -1,4 +1,5 @@
-import { esc, $, fmtNum, reducedMotion, initTheme, ICON, svg, connBanner } from '/shared/util.js';
+import { esc, $, fmtNum, reducedMotion, initTheme, ICON, svg, connBanner, serverClock, cdParts, pad2 } from '/shared/util.js';
+import { fireworks } from '/shared/fireworks.js';
 
 const theme = initTheme('eve-theme');
 const NAMES = { '😂': 'Laugh', '🔥': 'Fire', '😍': 'Love', '👏': 'Clap', '🎉': 'Party', '😮': 'Wow' };
@@ -8,7 +9,7 @@ const TYPES = {
   Reel: ['What is the reel about?', 'e.g. Comedy about Monday stand-ups', 'Instagram link (optional)'],
   Photo: ['Photo caption', 'e.g. Our team at the 2026 trip', 'Photo link: Drive or Instagram (optional)']
 };
-let socket = null, S = null;
+let socket = null, S = null, now = () => Date.now();
 const ui = { tab: 'react', pollId: null, picks: [], editing: false, mine: 0, sessionKey: null, showPlayed: false, dropType: 'Song', toastTimer: null };
 
 // ---------- theme buttons ----------
@@ -72,6 +73,7 @@ function start() {
   if (socket) socket.disconnect();
   socket = io({ auth: { role: 'phone', token: auth.token } });
   connBanner(socket);
+  now = serverClock(socket);
   socket.on('connect_error', (err) => {
     if (err.message === 'login') { localStorage.removeItem('eve-token'); socket.disconnect(); socket = null; showLogin('email'); return; }
     if (!S) $('#loading').textContent = 'Cannot reach the party server. Check the Wi-Fi; retrying…';
@@ -112,7 +114,7 @@ function render() {
   const key = S.session.startedAt;
   if (ui.sessionKey !== key) { ui.sessionKey = key; ui.mine = 0; }
   renderReact(); renderPoll(); renderVote();
-  renderPreview();
+  renderPreview(); tickCountdown();
 }
 
 // React
@@ -135,6 +137,48 @@ function react(e) {
   const el = document.createElement('span'); el.textContent = e; el.style.left = (8 + Math.random() * 78) + '%';
   box.appendChild(el); setTimeout(() => el.remove(), 1350);
 }
+
+// ---------- New Year countdown ----------
+// The card shows in the last 30 minutes (or when the TV shows the countdown); the full screen takes over for the last 10 seconds.
+const pfw = fireworks($('#pfw'), { rate: 1.2, scale: 1 });
+const cd = { last: null, ov: null, closedFor: null };
+function tickCountdown() {
+  if (!S || !S.countdown) return;
+  const c = S.countdown; const left = c.to - now(); const p = cdParts(left);
+  const show = S.tv.view === 'countdown' || (left <= 30 * 60000 && left > -20 * 60000);
+  const card = $('#cdCard'); card.classList.toggle('hidden', !show);
+  if (show) {
+    const done = left <= 0;
+    card.classList.toggle('done', done);
+    const time = p.h > 0 ? `${p.h}:${pad2(p.m)}:${pad2(p.s)}` : `${pad2(p.m)}:${pad2(p.s)}`;
+    card.innerHTML = done
+      ? `<div><div class="k">HAPPY NEW YEAR</div><div class="s">Welcome to ${c.year}!</div></div><b>🎉 ${c.year}</b>`
+      : `<div><div class="k">COUNTDOWN TO ${c.year}</div><div class="s">until midnight</div></div><b>${time}</b>`;
+  }
+  // Full screen: the last 10 seconds, then Happy New Year for 2 minutes (unless closed).
+  const mode = left > 0 && left <= 10000 ? 'count' : left <= 0 && left > -120000 ? 'happy' : null;
+  if (cd.closedFor === c.to) return setOverlay(null);
+  setOverlay(mode, p.secs, c.year);
+}
+function setOverlay(mode, secs, year) {
+  const ov = $('#hnyOv');
+  if (!mode) { if (cd.ov) { ov.classList.add('hidden'); pfw.stop(); cd.ov = null; } return; }
+  if (cd.ov !== mode) {
+    cd.ov = mode; ov.classList.remove('hidden');
+    document.querySelectorAll('.ovYear').forEach((e) => { e.textContent = year; });
+    $('#ovCount').classList.toggle('hidden', mode !== 'count');
+    $('#ovHappy').classList.toggle('hidden', mode !== 'happy');
+    if (mode === 'happy') { if (!reducedMotion()) pfw.start(); if (navigator.vibrate) navigator.vibrate([80, 60, 80, 60, 200]); }
+  }
+  if (mode === 'count' && cd.last !== secs) {
+    cd.last = secs; const n = $('#ovNum'); n.textContent = secs;
+    n.classList.remove('tick'); void n.offsetWidth; n.classList.add('tick');
+    if (navigator.vibrate) navigator.vibrate(30);
+  }
+}
+setInterval(tickCountdown, 200);
+$('#ovClose').addEventListener('click', () => { if (S) cd.closedFor = S.countdown.to; setOverlay(null); });
+$('#ovSend').addEventListener('click', () => react('🎉'));
 
 // Poll
 function renderPoll() {

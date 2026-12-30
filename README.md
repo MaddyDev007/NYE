@@ -4,7 +4,7 @@ Three small web apps for the hash8 New Year's Eve party on **31 December 2026** 
 
 | App | Address | Runs on | What it does |
 |---|---|---|---|
-| **TV screen** | `/tv` | Side TV next to the main screen | Shows reactions (with big bursts), the poll and its result, or the agenda |
+| **TV screen** | `/tv` | Side TV next to the main screen | Shows reactions (with big bursts), the poll and its result, the agenda, or the New Year countdown |
 | **Control** | `/control` | The operator's laptop (needs the Control key) | Picks what the TV shows, runs polls, plays media by upvotes, ends reaction sessions, edits the agenda |
 | **Participant** | `/` | Every phone (@hash8.io login) | React, Poll, Up vote, Drop a song or video |
 | Join QR | `/join` | TV or main screen | A big QR code that opens the phone app |
@@ -86,6 +86,7 @@ docker run -d -p 3000:3000 -v eve-data:/data -e CONTROL_KEY=your-key -e LOGIN_CO
 | `DATA_DIR` | `data` | Where event data is saved. Use the persistent disk online. |
 | `PUBLIC_URL` | auto | The https address for the join QR. Render and Railway fill it in. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | Gmail | Send login codes by email (Gmail needs an App password) |
+| `COUNTDOWN_TO` | `2027-01-01T00:00:00+05:30` | The moment the New Year countdown reaches zero |
 | `PORT` | `3000` | Cloud hosts set this for you |
 
 Never commit `.env`. Put secrets in the host's environment settings.

@@ -1,4 +1,5 @@
-import { esc, $, fmtNum, reducedMotion } from '/shared/util.js';
+import { esc, $, fmtNum, reducedMotion, serverClock, cdParts, pad2 } from '/shared/util.js';
+import { fireworks } from '/shared/fireworks.js';
 
 const stage = $('#stage');
 let S = null;            // latest state from the laptop
@@ -11,10 +12,12 @@ function fit() {
 }
 window.addEventListener('resize', fit); fit();
 
-function clock() { $('#clock').textContent = new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true }).toUpperCase(); }
+const preview = new URLSearchParams(location.search).has('preview'); // small live copy inside Control
+const socket = io({ auth: { role: 'tv', preview } });
+const now = serverClock(socket);
+function clock() { $('#clock').textContent = new Date(now()).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true }).toUpperCase(); }
 setInterval(clock, 10000); clock();
 
-const socket = io({ auth: { role: 'tv' } });
 socket.on('disconnect', () => $('#offline').classList.remove('hidden'));
 socket.on('connect', () => $('#offline').classList.add('hidden'));
 socket.on('state', (s) => { S = s; counts = s.session.counts; render(); });
@@ -22,17 +25,21 @@ socket.on('rx', (r) => { counts = r.counts; if (S) { S.session.people = r.people
 socket.on('burst', showBurst);
 socket.on('wrap', showWrap);
 
-const LABEL = { react: 'REACTIONS', poll: 'LIVE POLL', agenda: 'AGENDA', focus: 'AGENDA' };
+const LABEL = { react: 'REACTIONS', poll: 'LIVE POLL', agenda: 'AGENDA', focus: 'AGENDA', countdown: 'NEW YEAR' };
+const VIEWS = { react: 'react', poll: 'poll', agenda: 'agenda', focus: 'focus', countdown: 'count' };
 
 function render() {
   const s = S;
-  document.body.classList.toggle('th-dark', s.tv.theme === 'dark');
-  document.body.classList.toggle('th-light', s.tv.theme !== 'dark');
+  const dark = s.tv.view === 'countdown' || s.tv.theme === 'dark'; // midnight is always dark, so the fireworks glow
+  document.body.classList.toggle('th-dark', dark);
+  document.body.classList.toggle('th-light', !dark);
+  stage.classList.toggle('counting', s.tv.view === 'countdown');
   $('#viewLabel').textContent = LABEL[s.tv.view];
   $('#online').textContent = s.online;
-  for (const v of ['react', 'poll', 'agenda', 'focus']) $('#v-' + v).classList.toggle('hidden', s.tv.view !== v);
+  for (const [k, v] of Object.entries(VIEWS)) $('#v-' + v).classList.toggle('hidden', s.tv.view !== k);
   renderNow(); renderCounts(); renderPoll(); renderAgenda(); renderFocus();
-  if (s.burst && s.tv.view === 'react') showBurst(s.burst); else hideBurst();
+  cdKey = null; tickCountdown();
+  if (s.burst && burstOk()) showBurst(s.burst); else hideBurst();
   if (s.wrap && s.tv.view === 'react') showWrap(s.wrap); else showWrap(null);
 }
 
@@ -92,9 +99,44 @@ function renderFocus() {
   $('#fAfter').textContent = now && now.id !== f.id ? 'On now: ' + now.title : '';
 }
 
+// ---------- New Year countdown ----------
+const fw = fireworks($('#fw'), { rate: 1.8, scale: 1.7 });
+let cdKey = null;
+const cdLeft = () => (S ? S.countdown.to - now() : 1);
+function tickCountdown() {
+  if (!S || S.tv.view !== 'countdown') { if (fw.running) fw.stop(); return; }
+  const c = S.countdown; const left = cdLeft(); const p = cdParts(left); const done = left <= 0;
+  const key = done ? 'done' : p.secs;
+  if (key === cdKey) return;
+  cdKey = key;
+  $('#cdRehearsal').classList.toggle('hidden', !c.rehearsal);
+  $('#cdWrap').classList.toggle('hidden', done);
+  $('#hny').classList.toggle('hidden', !done);
+  $('#viewLabel').textContent = done ? 'HAPPY NEW YEAR' : 'NEW YEAR';
+  if (done) { $('#hnyY').textContent = c.year; if (!fw.running && !reducedMotion()) fw.start(); return; }
+  if (fw.running) fw.stop();
+  $('#cdTag').textContent = 'COUNTDOWN TO ' + c.year;
+  const big = $('#cdBig'); const final = p.secs <= 60;
+  $('#cdClock').classList.toggle('hidden', final); big.classList.toggle('hidden', !final);
+  if (final) {
+    big.textContent = p.secs;
+    big.classList.toggle('final', p.secs <= 10);
+    big.classList.remove('tick'); void big.offsetWidth; big.classList.add('tick');
+    $('#cdSub').textContent = p.secs <= 10 ? 'Count with us!' : 'seconds to ' + c.year;
+  } else {
+    const units = p.h > 0 ? [[p.h, 'hours'], [p.m, 'minutes'], [p.s, 'seconds']] : [[p.m, 'minutes'], [p.s, 'seconds']];
+    $('#cdClock').innerHTML = units.map(([v, l]) => `<div class="cdunit"><b>${pad2(v)}</b><span>${l}</span></div>`).join('<div class="cdsep">:</div>');
+    const at = new Date(c.to);
+    $('#cdSub').textContent = `until ${at.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true }).toUpperCase()} · ${at.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+  }
+}
+setInterval(tickCountdown, 100);
+// Bursts: on Reactions, and on the countdown only after midnight (never over the last seconds).
+const burstOk = () => S && (S.tv.view === 'react' || (S.tv.view === 'countdown' && cdLeft() <= 0));
+
 // Small floating emojis for every reaction.
 function spawn(c) {
-  if (!S || S.tv.view !== 'react' || reducedMotion()) return;
+  if (!S || !['react', 'countdown'].includes(S.tv.view) || reducedMotion()) return;
   const box = $('#floats');
   for (const [e, n] of Object.entries(c)) {
     for (let i = 0; i < Math.min(n, 6); i++) {
@@ -111,7 +153,7 @@ function spawn(c) {
 
 let burstKey = null;
 function showBurst(b) {
-  if (!b || !S || S.tv.view !== 'react') return hideBurst();
+  if (!b || !burstOk()) return hideBurst();
   const el = $('#burst');
   if (b.key !== burstKey) {
     burstKey = b.key; hotKey = b.e; renderCounts();

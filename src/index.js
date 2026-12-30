@@ -72,7 +72,7 @@ app.post('/api/login/verify', (req, res) => {
 const safeEq = (a, b) => { const x = Buffer.from(String(a)); const y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
 io.use((socket, next) => {
   const a = socket.handshake.auth || {};
-  if (a.role === 'tv') { socket.data.role = 'tv'; return next(); }
+  if (a.role === 'tv') { socket.data.role = 'tv'; socket.data.preview = !!a.preview; return next(); }
   if (a.role === 'control') {
     if (!safeEq(a.key || '', cfg.CONTROL_KEY)) return next(new Error('bad_key'));
     socket.data.role = 'control'; return next();
@@ -95,7 +95,7 @@ function viewFor(socket, n) {
   if (socket.data.role === 'control') {
     v.codes = auth.codesForControl(); v.mailReady = auth.mailReady;
     v.cloud = cfg.CLOUD;
-    v.tvs = [...io.sockets.sockets.values()].filter((x) => x.data.role === 'tv').length;
+    v.tvs = [...io.sockets.sockets.values()].filter((x) => x.data.role === 'tv' && !x.data.preview).length;
   }
   return v;
 }
@@ -115,6 +115,7 @@ setInterval(() => {
   const ses = store.s.session;
   io.emit('rx', { c: t, counts: ses.counts, people: ses.people.length, total: Object.values(ses.counts).reduce((a, b) => a + b, 0) });
 }, 250);
+setInterval(() => store.countdownTick(), 1000);
 setInterval(() => { // keep Control's login codes and online count fresh
   for (const s of io.sockets.sockets.values()) if (s.data.role === 'control') s.emit('state', viewFor(s, online()));
 }, 5000);
@@ -130,6 +131,8 @@ io.on('connection', (socket) => {
   socket.emit('state', viewFor(socket, online()));
   pushAll();
   socket.on('disconnect', pushAll);
+  // Clock sync: every app asks the server for its time, so the countdown hits zero together everywhere.
+  socket.on('time', (ack) => { if (typeof ack === 'function') ack(Date.now()); });
 
   if (role === 'phone') {
     const { email, name } = socket.data;
@@ -155,6 +158,7 @@ io.on('connection', (socket) => {
     on('agenda:remove', (aid) => store.agendaRemove(aid));
     on('agenda:move', (aid, dir) => store.agendaMove(aid, dir));
     on('agenda:now', (aid) => store.agendaNow(aid));
+    on('countdown', (b) => store.setCountdown(b || {}));
   }
 });
 

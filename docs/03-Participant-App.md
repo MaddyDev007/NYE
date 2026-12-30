@@ -43,8 +43,9 @@ There are 4 tabs at the bottom: **React · Poll · Up vote · Drop**.
 
 ![P2 Login code](screens/light/ph-code.jpg)
 
-- A 6-digit code is sent to the email.
-- **Join the party** checks it. **Resend code** and **Change email** are there too.
+- With **LOGIN_CODE** set (what we use), everyone types the same 6-digit event code. No email is sent.
+- Without it, a 6-digit code is sent to the email, with **Resend code**.
+- **Join the party** checks the code. **Change email** goes back.
 
 ### P3 · React
 
@@ -115,6 +116,13 @@ When Control allows many options, the line says "Choose all you like" and the bo
 - **Link:** a Spotify, YouTube, Instagram or photo link
 - **How it shows in the list:** a live preview of the line in Up vote
 - **Drop it** adds it to the list. If the name is empty, it says "Give it a name first."
+
+### P11 · New Year countdown
+
+- **Last 30 minutes** before midnight, or whenever the TV shows the countdown: a dark card at the top of React shows the time left.
+- **Last 10 seconds:** the phone goes full screen with the big seconds, and buzzes on each second.
+- **At zero:** full screen **Happy New Year 2027** with fireworks, and a **Send 🎉 to the TV** button. It stays for 2 minutes. **Close** hides it.
+- Phones always use the real midnight. A rehearsal in Control does not show on phones.
 
 ## 3. What the phone sends and gets
 
