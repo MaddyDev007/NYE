@@ -125,6 +125,11 @@ When Control allows many options, the line says "Choose all you like" and the bo
 - The card and the full screen follow the phone's Light/Dark theme.
 - Phones always use the real midnight. A rehearsal in Control does not show on phones.
 
+### P13 · Profile and log out
+
+- Tap the round letter at the top right. A small menu shows your name and email and a **Log out** button.
+- Log out goes back to the login screen with your email already filled in. Tap outside the menu to close it.
+
 ### P12 · Birthday wish
 
 - When Control shows the birthday on the TV, every phone gets a full-screen **Happy Birthday** pop-up straight away, on any tab, with the photo, the name and **Wish (name) 🎂**. The phone vibrates. It comes again each time the TV switches to the birthday.

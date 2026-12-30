@@ -68,6 +68,21 @@ $('#code').addEventListener('input', (e) => { e.target.value = e.target.value.re
 $('#changeEmail').addEventListener('click', () => showLogin('email'));
 $('#resend').addEventListener('click', async () => { $('#email').value = localStorage.getItem('eve-email') || ''; $('#codeErr').textContent = (await sendCode()) ? 'New code sent.' : $('#emailErr').textContent; });
 
+// ---------- profile menu: tap the avatar, then Log out ----------
+function toggleMe(open) {
+  const m = $('#meMenu'); const show = open ?? m.classList.contains('hidden');
+  m.classList.toggle('hidden', !show); $('#avatar').setAttribute('aria-expanded', String(show));
+  if (show) $('#logoutBtn').focus();
+}
+$('#avatar').addEventListener('click', (e) => { e.stopPropagation(); toggleMe(); });
+document.addEventListener('click', (e) => { if (!e.target.closest('#meMenu')) toggleMe(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleMe(false); });
+$('#logoutBtn').addEventListener('click', () => {
+  localStorage.removeItem('eve-token'); localStorage.removeItem('eve-name'); // the email stays filled in for next time
+  if (socket) socket.disconnect();
+  location.replace('/');
+});
+
 // ---------- app ----------
 function start() {
   if (socket) socket.disconnect();
@@ -94,6 +109,7 @@ function showApp() {
   const name = S.me.name || 'You';
   $('#avatar').textContent = name.charAt(0).toUpperCase();
   $('#avatar').title = S.me.email;
+  $('#meName').textContent = name; $('#meEmail').textContent = S.me.email;
   $('#emoGrid').innerHTML = S.emojis.map((e) => `<button data-e="${e}" aria-label="React ${NAMES[e]}"><span>${e}</span>${NAMES[e]}</button>`).join('');
   $('#emoGrid').addEventListener('pointerdown', (ev) => { const b = ev.target.closest('button[data-e]'); if (b) react(b.dataset.e); });
   $('#emoGrid').addEventListener('keydown', (ev) => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.dataset.e) { ev.preventDefault(); react(ev.target.dataset.e); } });

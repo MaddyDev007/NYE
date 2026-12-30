@@ -37,7 +37,11 @@
 <section id="app" class="app hidden">
   <header class="hdr">
     <span class="serif brand">Eve Night</span>
-    <span class="hright"><span id="tabTitle" class="muted">React</span><button class="themebtn" data-theme-toggle aria-label="Switch theme"></button><span id="avatar" class="avatar" title=""></span></span>
+    <span class="hright"><span id="tabTitle" class="muted">React</span><button class="themebtn" data-theme-toggle aria-label="Switch theme"></button><button id="avatar" class="avatar" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="meMenu" aria-label="Your profile"></button></span>
+    <div id="meMenu" class="memenu hidden" role="menu">
+      <div class="meinfo"><b id="meName"></b><span id="meEmail" class="muted"></span></div>
+      <button id="logoutBtn" class="melogout" type="button" role="menuitem">Log out</button>
+    </div>
   </header>
   <main id="main" class="main">
     <section id="bdCard" class="bdcard hidden" aria-live="polite"></section>

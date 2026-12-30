@@ -24,10 +24,10 @@ body { min-height: 100dvh; }
 
 /* App shell */
 .app { max-width: 520px; margin: 0 auto; min-height: 100dvh; }
-.hdr { position: sticky; top: 0; z-index: 5; height: 58px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--head); backdrop-filter: blur(8px); }
+.hdr { position: sticky; top: 0; z-index: 20; height: 58px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--head); backdrop-filter: blur(8px); }
 .brand { font-size: 24px; color: var(--gold2); }
 .hright { display: flex; align-items: center; gap: 10px; font-size: 13px; }
-.avatar { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #E9B949; display: flex; align-items: center; justify-content: center; font-family: Cinzel, serif; font-weight: 700; color: var(--gold2); }
+.avatar { padding: 0; background: transparent; cursor: pointer; font-size: 15px; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #E9B949; display: flex; align-items: center; justify-content: center; font-family: Cinzel, serif; font-weight: 700; color: var(--gold2); }
 .main { padding: 16px 18px calc(96px + env(safe-area-inset-bottom)); }
 .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; height: calc(72px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); background: var(--bar); max-width: 520px; margin: 0 auto; }
 .tabs button { position: relative; border: 0; background: none; color: var(--dim); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-weight: 500; font-size: 12px; }
@@ -169,3 +169,11 @@ body { min-height: 100dvh; }
 .bdwish { margin-top: 18px; }
 .bddone { margin: 18px 0 0; font-weight: 600; color: var(--ok); }
 .bdbox .link { margin-top: 10px; }
+
+/* Profile menu */
+.memenu { position: absolute; top: 54px; right: 12px; z-index: 40; min-width: 230px; max-width: calc(100vw - 24px); padding: 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 14px 40px rgba(0, 0, 0, .22); animation: fadein .15s ease-out; }
+.meinfo { display: flex; flex-direction: column; gap: 2px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.meinfo b { font-weight: 600; font-size: 16px; color: var(--ink); }
+.meinfo span { font-size: 13px; overflow-wrap: anywhere; }
+.melogout { margin-top: 12px; width: 100%; min-height: 44px; border-radius: 10px; border: 1.5px solid #B3202B; background: transparent; color: #B3202B; font-weight: 600; font-size: 15px; }
+.th-dark .melogout { border-color: #E0303C; color: #FF6B74; }
