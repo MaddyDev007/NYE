@@ -51,7 +51,7 @@ The bar at the top stays on screen on every tab:
 - **Poll:** the question and votes, with **End poll & show result** and **Show on TV**.
 - **Agenda:** on now and up next. **Move to next item**, **Show next on TV**, **Show list on TV**.
 - **New Year countdown:** time left to midnight, a switch for "TV switches by itself 1 minute before midnight" (on by default), **Show countdown on TV** and **Rehearse on TV (20 sec)** / **Stop rehearsal**.
-- **Birthday wish:** name, a short note and a photo (cropped to a square on the laptop, then saved on the server only, never in git). **Save & show on TV** puts it on the TV. The card shows the wish count and the names. **Clear wishes** starts over. Changing the name starts a new birthday with no wishes.
+- **Birthday wish:** name, a short note and a photo (cropped to a square on the laptop, then saved on the server only, never in git). **Save & show on TV** puts it on the TV and opens the wish pop-up on every phone. Key **6** without a saved name takes you to the card first. The card shows the wish count and the names. **Clear wishes** starts over. Changing the name starts a new birthday with no wishes.
 - **TV look:** Light or Dark. The countdown and birthday follow it too.
 
 ### C2 · One agenda item on TV

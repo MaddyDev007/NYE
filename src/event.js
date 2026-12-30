@@ -241,6 +241,7 @@ class EventStore {
   // ---------- TV and settings ----------
   setTv(body) {
     if (['react', 'poll', 'agenda', 'focus', 'countdown', 'birthday'].includes(body.view)) this.s.tv.view = body.view;
+    if (body.view === 'birthday' && !this.s.birthday.id) this.s.birthday.id = id();
     if (body.focusId && this.s.agenda.some((a) => a.id === body.focusId)) { this.s.tv.focusId = body.focusId; this.s.tv.view = 'focus'; }
     if (body.theme === 'light' || body.theme === 'dark') this.s.tv.theme = body.theme;
     this.changed();
@@ -272,7 +273,8 @@ class EventStore {
   }
   birthdayWish(email) {
     const b = this.s.birthday;
-    if (!b.name) return { ok: false, error: 'No birthday right now.' };
+    if (!b.id && this.s.tv.view !== 'birthday') return { ok: false, error: 'No birthday right now.' };
+    if (!b.id) b.id = id();
     if (b.wishes.some((w) => w.email === email)) return { ok: true, already: true };
     const w = { email, name: this.s.users[email]?.name || email.split('@')[0], at: Date.now() };
     b.wishes.push(w); if (b.wishes.length > 1000) b.wishes.shift();

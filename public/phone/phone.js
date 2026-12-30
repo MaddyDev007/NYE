@@ -139,38 +139,46 @@ function react(e) {
 }
 
 // ---------- Birthday wish ----------
-// When Control shows the birthday on the TV, each phone gets one pop-up and a card to send one wish.
+// Priority: the moment Control puts the birthday on the TV, every phone opens a full-screen wish pop-up,
+// and a banner stays on top of every tab until the birthday leaves the TV.
 const firstName = (n) => String(n || '').split(' ')[0];
-function bdPic(b, cls) { return b.photo ? `<img src="${esc(b.photo)}" alt="${esc(b.name)}"${cls ? ` class="${cls}"` : ''}>` : `<span class="ini">${esc((b.name || '?').charAt(0).toUpperCase())}</span>`; }
+const bdName = (b) => b.name || 'our birthday star';
+function bdPic(b) { return b.photo ? `<img src="${esc(b.photo)}" alt="${esc(bdName(b))}">` : `<span class="ini">🎂</span>`; }
+const bdUi = { wasOn: false, closeTimer: null };
 function renderBirthday() {
-  const b = S.birthday; const on = S.tv.view === 'birthday' && !!b.name;
+  const b = S.birthday; const on = S.tv.view === 'birthday';
   const card = $('#bdCard'); card.classList.toggle('hidden', !on);
-  if (on) card.innerHTML = `${bdPic(b)}<div class="tx"><div class="k">BIRTHDAY 🎂</div><div class="n">${esc(b.name)}</div></div><button type="button" data-bdwish ${b.mine ? 'disabled' : ''}>${b.mine ? 'Wished ✓' : 'Wish 🎂'}</button>`;
-  const seen = JSON.parse(localStorage.getItem('eve-bd-seen') || '[]');
-  if (on && !b.mine && !seen.includes(b.id) && $('#bdOv').classList.contains('hidden')) openBirthday(b);
-  if (!on && !$('#bdOv').classList.contains('hidden')) closeBirthday();
+  if (on) card.innerHTML = `${bdPic(b)}<div class="tx"><div class="k">BIRTHDAY 🎂</div><div class="n">${esc(bdName(b))}</div></div><button type="button" data-bdwish ${b.mine ? 'disabled' : ''}>${b.mine ? 'Wished ✓' : 'Wish 🎂'}</button>`;
+  if (on && !bdUi.wasOn) openBirthday(b);          // just switched on (or the page opened during it)
+  else if (on && !$('#bdOv').classList.contains('hidden')) fillBirthday(b); // name or photo changed while open
+  if (!on && bdUi.wasOn) closeBirthday();
+  bdUi.wasOn = on;
+}
+function fillBirthday(b) {
+  const img = $('#bdImg');
+  if (b.photo) { if (img.getAttribute('src') !== b.photo) img.src = b.photo; img.alt = bdName(b); img.classList.remove('hidden'); $('#bdInit').classList.add('hidden'); }
+  else { img.classList.add('hidden'); $('#bdInit').textContent = '🎂'; $('#bdInit').classList.remove('hidden'); }
+  $('#bdName').textContent = bdName(b); $('#bdNote').textContent = b.note || '';
+  if (b.mine) { $('#bdWish').classList.add('hidden'); $('#bdDone').textContent = 'You wished! Your name is on the TV 🎉'; $('#bdDone').classList.remove('hidden'); }
+  else { $('#bdWish').textContent = b.name ? `Wish ${firstName(b.name)} 🎂` : 'Send your wish 🎂'; $('#bdWish').classList.remove('hidden'); }
 }
 function openBirthday(b) {
-  const img = $('#bdImg');
-  if (b.photo) { img.src = b.photo; img.alt = b.name; img.classList.remove('hidden'); $('#bdInit').classList.add('hidden'); }
-  else { img.classList.add('hidden'); $('#bdInit').textContent = (b.name || '?').charAt(0).toUpperCase(); $('#bdInit').classList.remove('hidden'); }
-  $('#bdName').textContent = b.name; $('#bdNote').textContent = b.note || '';
-  $('#bdWish').textContent = `Wish ${firstName(b.name)} 🎂`; $('#bdWish').classList.remove('hidden'); $('#bdDone').classList.add('hidden');
-  $('#bdOv').classList.remove('hidden'); $('#bdWish').focus();
-  if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
+  clearTimeout(bdUi.closeTimer);
+  $('#bdDone').classList.add('hidden');
+  fillBirthday(b);
+  $('#bdOv').classList.remove('hidden');
+  if (b.mine) bdUi.closeTimer = setTimeout(closeBirthday, 2500); else $('#bdWish').focus();
+  if (navigator.vibrate) navigator.vibrate([80, 50, 80, 50, 120]);
 }
-function closeBirthday() {
-  $('#bdOv').classList.add('hidden');
-  if (S && S.birthday.id) { const seen = JSON.parse(localStorage.getItem('eve-bd-seen') || '[]'); if (!seen.includes(S.birthday.id)) localStorage.setItem('eve-bd-seen', JSON.stringify([...seen, S.birthday.id].slice(-10))); }
-}
+function closeBirthday() { clearTimeout(bdUi.closeTimer); $('#bdOv').classList.add('hidden'); }
 function sendWish() {
   if (!socket || !S) return;
   socket.emit('birthday:wish', (r) => {
     if (!r || !r.ok) { $('#bdDone').textContent = (r && r.error) || 'Could not send. Try again.'; $('#bdDone').classList.remove('hidden'); return; }
     $('#bdWish').classList.add('hidden');
-    $('#bdDone').textContent = `Sent! Your name is on the TV 🎉`; $('#bdDone').classList.remove('hidden');
+    $('#bdDone').textContent = 'Sent! Your name is on the TV 🎉'; $('#bdDone').classList.remove('hidden');
     if (navigator.vibrate) navigator.vibrate(30);
-    setTimeout(closeBirthday, 1800);
+    bdUi.closeTimer = setTimeout(closeBirthday, 1800);
   });
 }
 $('#bdWish').addEventListener('click', sendWish);

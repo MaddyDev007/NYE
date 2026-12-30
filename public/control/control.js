@@ -72,7 +72,13 @@ function setTab(t) {
   for (const k of ['home', 'polls', 'media', 'react', 'agenda']) $('#t-' + k).classList.toggle('hidden', k !== t);
 }
 $('#nav').addEventListener('click', (e) => { const b = e.target.closest('button[data-tab]'); if (b) setTab(b.dataset.tab); });
-const showOnTv = (view) => emit('tv', { view }, 'TV: ' + VIEW_NAME[view]);
+const showOnTv = (view) => {
+  if (view === 'birthday' && S && !S.birthday.name) { // phones need a name to wish; send the operator to the card
+    setTab('home'); const n = $('#bdName'); n.scrollIntoView({ block: 'center' }); n.focus();
+    toast('Type the birthday name, then press "Save & show on TV".', true); return;
+  }
+  return emit('tv', { view }, 'TV: ' + VIEW_NAME[view]);
+};
 document.addEventListener('keydown', (e) => {
   if (!S || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
   if (e.target.closest('input, textarea, select, [contenteditable]')) return;
@@ -190,7 +196,7 @@ async function saveBirthday(show) {
   const r = await emit('birthday', body);
   if (!r.ok) { $('#bdErr').textContent = r.error || 'Could not save.'; return; }
   bd.photo = null; $('#bdFile').value = ''; $('#bdFileName').textContent = ''; $('#bdErr').textContent = '';
-  if (show) showOnTv('birthday'); else toast('Birthday saved');
+  if (show) emit('tv', { view: 'birthday' }, 'TV: Birthday · phones get the wish pop-up'); else toast('Birthday saved');
 }
 $('#bdSave').addEventListener('click', () => saveBirthday(false));
 $('#bdShow').addEventListener('click', () => saveBirthday(true));

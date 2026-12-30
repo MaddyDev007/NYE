@@ -127,9 +127,9 @@ When Control allows many options, the line says "Choose all you like" and the bo
 
 ### P12 · Birthday wish
 
-- When Control shows the birthday on the TV, every phone gets a **Happy Birthday** pop-up with the photo, the name and **Wish (name) 🎂**.
+- When Control shows the birthday on the TV, every phone gets a full-screen **Happy Birthday** pop-up straight away, on any tab, with the photo, the name and **Wish (name) 🎂**. The phone vibrates. It comes again each time the TV switches to the birthday.
 - Tap it: "Sent! Your name is on the TV". The pop-up closes. **Later** closes it without wishing.
-- While the birthday is on the TV, a card at the top of React has the photo and a **Wish 🎂** button. After wishing it shows **Wished ✓**.
+- While the birthday is on the TV, a banner stays at the top of every tab with the photo and a **Wish 🎂** button. After wishing it shows **Wished ✓**.
 - One wish per person.
 
 ## 3. What the phone sends and gets
