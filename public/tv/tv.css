@@ -113,7 +113,7 @@ body.th-light { background: #F1E0C4; } body.th-dark { background: #070403; }
 .fafter { margin-top: 44px; font-size: 26px; color: var(--muted); }
 .empty { text-align: center; margin-top: 200px; font-size: 40px; color: var(--muted); }
 
-/* New Year countdown (the TV turns dark for it) */
+/* New Year countdown: dark glows; light uses soft shadows and deep colours */
 .fw { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .cdwrap { position: absolute; left: 70px; right: 70px; top: 150px; bottom: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .cdclock { margin-top: 54px; display: flex; align-items: flex-start; gap: 26px; }
@@ -124,7 +124,7 @@ body.th-light { background: #F1E0C4; } body.th-dark { background: #070403; }
 .cdbig { margin-top: 10px; font-family: Cinzel, serif; font-weight: 700; font-size: 430px; line-height: 1; color: var(--gold2); text-shadow: 0 0 80px rgba(233, 185, 73, .45); font-variant-numeric: tabular-nums; }
 .cdbig.final { font-size: 600px; color: #FF6A5E; text-shadow: 0 0 90px rgba(224, 48, 60, .6); }
 .cdbig.tick { animation: cdpop .9s cubic-bezier(.2, .9, .3, 1); }
-@keyframes cdpop { 0% { transform: scale(1.6); opacity: 0 } 30% { opacity: 1 } 100% { transform: scale(1); opacity: 1 } }
+@keyframes cdpop { 0% { transform: scale(1.35); opacity: .55 } 18% { opacity: 1 } 100% { transform: scale(1); opacity: 1 } }
 .cdsub { margin-top: 44px; font-size: 38px; color: var(--muted); }
 .cdbig:not(.hidden) + .cdsub { margin-top: 10px; font-family: Cinzel, serif; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
 .hny { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
@@ -133,6 +133,11 @@ body.th-light { background: #F1E0C4; } body.th-dark { background: #070403; }
 .hnyy { margin-top: 6px; font-family: Cinzel, serif; font-weight: 700; font-size: 270px; line-height: 1; letter-spacing: .06em; color: var(--gold2); text-shadow: 0 0 90px rgba(233, 185, 73, .6); animation: hnyin 1.2s .3s ease-out both; }
 .hnys { margin-top: 36px; font-size: 32px; color: var(--muted); }
 @keyframes hnyin { 0% { transform: scale(.6); opacity: 0 } 60% { transform: scale(1.06); opacity: 1 } 100% { transform: none; opacity: 1 } }
+.th-light .cdunit { border-color: rgba(154, 103, 18, .35); box-shadow: 0 14px 44px rgba(154, 103, 18, .14); }
+.th-light .cdunit b, .th-light .cdbig:not(.final), .th-light .hnyy { background: var(--goldtext); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+.th-light .cdbig:not(.final), .th-light .hnyy { filter: drop-shadow(0 10px 30px rgba(154, 103, 18, .28)); }
+.th-light .cdbig.final { color: #B3202B; text-shadow: 0 10px 40px rgba(179, 32, 43, .3); }
+.th-light .cdsep { color: #C8901F; }
 .rehearsal { position: absolute; right: 70px; bottom: 64px; padding: 8px 18px; border: 2px dashed var(--gold); border-radius: 8px; font-size: 20px; color: var(--gold2); }
 
 .offline { position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%); padding: 10px 24px; border-radius: 30px; background: #7A0F17; color: #FFF3DC; font-size: 22px; z-index: 9; }

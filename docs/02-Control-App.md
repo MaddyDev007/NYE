@@ -51,7 +51,7 @@ The bar at the top stays on screen on every tab:
 - **Poll:** the question and votes, with **End poll & show result** and **Show on TV**.
 - **Agenda:** on now and up next. **Move to next item**, **Show next on TV**, **Show list on TV**.
 - **New Year countdown:** time left to midnight, a switch for "TV switches by itself 1 minute before midnight" (on by default), **Show countdown on TV** and **Rehearse on TV (20 sec)** / **Stop rehearsal**.
-- **TV look:** Light or Dark. The countdown is always dark.
+- **TV look:** Light or Dark. The countdown follows it too.
 
 ### C2 · One agenda item on TV
 

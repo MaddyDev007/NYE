@@ -101,7 +101,7 @@ All counts go back to zero for the next person, song or video. The totals from T
 - Counts down to **12:00 AM, 1 January 2027** (India time). Hours, minutes and seconds in three boxes.
 - In the last 60 seconds only the seconds show, very big. In the last 10 seconds they turn red with a pop on each second ("Count with us!").
 - At zero: **Happy New Year 2027** with fireworks. Reactions from phones float over it, and big bursts work again.
-- The TV turns **dark** for the countdown, whatever the TV look is, so the fireworks glow.
+- It follows the **TV look**. Light: deep gold numbers with soft shadows, and gold, red and orange fireworks. Dark: glowing numbers and bright fireworks.
 - It switches on **by itself 1 minute before midnight**. Control can turn that off, or show the countdown at any time.
 - A **rehearsal** (a 20 second countdown) shows a small REHEARSAL tag. Phones do not see a rehearsal.
 - Every screen asks the server for its time, so the TV, phones and Control reach zero together.

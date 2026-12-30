@@ -140,7 +140,7 @@ function react(e) {
 
 // ---------- New Year countdown ----------
 // The card shows in the last 30 minutes (or when the TV shows the countdown); the full screen takes over for the last 10 seconds.
-const pfw = fireworks($('#pfw'), { rate: 1.2, scale: 1 });
+const pfw = fireworks($('#pfw'), { rate: 1.2, scale: 1, isLight: () => document.body.classList.contains('th-light') });
 const cd = { last: null, ov: null, closedFor: null };
 function tickCountdown() {
   if (!S || !S.countdown) return;

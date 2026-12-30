@@ -122,6 +122,7 @@ When Control allows many options, the line says "Choose all you like" and the bo
 - **Last 30 minutes** before midnight, or whenever the TV shows the countdown: a dark card at the top of React shows the time left.
 - **Last 10 seconds:** the phone goes full screen with the big seconds, and buzzes on each second.
 - **At zero:** full screen **Happy New Year 2027** with fireworks, and a **Send 🎉 to the TV** button. It stays for 2 minutes. **Close** hides it.
+- The card and the full screen follow the phone's Light/Dark theme.
 - Phones always use the real midnight. A rehearsal in Control does not show on phones.
 
 ## 3. What the phone sends and gets

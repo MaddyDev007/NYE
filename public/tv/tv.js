@@ -30,7 +30,7 @@ const VIEWS = { react: 'react', poll: 'poll', agenda: 'agenda', focus: 'focus', 
 
 function render() {
   const s = S;
-  const dark = s.tv.view === 'countdown' || s.tv.theme === 'dark'; // midnight is always dark, so the fireworks glow
+  const dark = s.tv.theme === 'dark';
   document.body.classList.toggle('th-dark', dark);
   document.body.classList.toggle('th-light', !dark);
   stage.classList.toggle('counting', s.tv.view === 'countdown');
@@ -99,8 +99,8 @@ function renderFocus() {
   $('#fAfter').textContent = now && now.id !== f.id ? 'On now: ' + now.title : '';
 }
 
-// ---------- New Year countdown ----------
-const fw = fireworks($('#fw'), { rate: 1.8, scale: 1.7 });
+// ---------- New Year countdown (follows the TV look) ----------
+const fw = fireworks($('#fw'), { rate: 2.6, scale: 1.9, isLight: () => document.body.classList.contains('th-light') });
 let cdKey = null;
 const cdLeft = () => (S ? S.countdown.to - now() : 1);
 function tickCountdown() {
